@@ -1,31 +1,30 @@
-﻿using IndieVault.Data;
 using IndieVault.Models;
 using IndieVault.Repositories.Interfaces;
-using Microsoft.EntityFrameworkCore;
+using IndieVault.Repositories.Read.Interfaces;
+using IndieVault.Repositories.Write.Interfaces;
 
 namespace IndieVault.Repositories.Implementations
 {
-    public class ScreenshotRepository : Repository<Screenshot>, IScreenshotRepository
+    public class ScreenshotRepository : IScreenshotRepository
     {
-        public ScreenshotRepository(AppDbContext context) : base(context)
+        private readonly IScreenshotReadRepository _read;
+        private readonly IScreenshotWriteRepository _write;
+
+        public ScreenshotRepository(IScreenshotReadRepository read, IScreenshotWriteRepository write)
         {
-        }
-        public async Task AddScreenshotsAsync(List<Screenshot> screenshots)
-        {
-            await _context.Screenshots.AddRangeAsync(screenshots);
-            await _context.SaveChangesAsync();
-        }
-        public async Task DeleteScreenshotsByGameIdAsync(int gameId)
-        {
-            var oldScreenshots = await _context.Screenshots.Where(s => s.GameId == gameId).ToListAsync();
-            _context.Screenshots.RemoveRange(oldScreenshots);
-            await _context.SaveChangesAsync();
+            _read = read;
+            _write = write;
         }
 
-        public async Task<List<Screenshot>> GetScreenshotsByGameIdAsync(int gameId)
-        {
-            return await _context.Screenshots.Where(s => s.GameId == gameId).ToListAsync();
-        }
+        public Task<Screenshot?> GetByIdAsync(int id, CancellationToken cancellationToken = default) => _read.GetByIdAsync(id, cancellationToken);
+        public Task<bool> ExistsAsync(int id, CancellationToken cancellationToken = default) => _read.ExistsAsync(id, cancellationToken);
+        public Task<List<Screenshot>> GetAllAsync(CancellationToken cancellationToken = default) => _read.GetAllAsync(cancellationToken);
+        public Task<Screenshot> CreateAsync(Screenshot entity, CancellationToken cancellationToken = default) => _write.CreateAsync(entity, cancellationToken);
+        public Task UpdateAsync(Screenshot entity, CancellationToken cancellationToken = default) => _write.UpdateAsync(entity, cancellationToken);
+        public Task DeleteAsync(int id, CancellationToken cancellationToken = default) => _write.DeleteAsync(id, cancellationToken);
 
+        public Task AddScreenshotsAsync(List<Screenshot> screenshots, CancellationToken cancellationToken = default) => _write.AddScreenshotsAsync(screenshots, cancellationToken);
+        public Task<List<Screenshot>> GetScreenshotsByGameIdAsync(int gameId, CancellationToken cancellationToken = default) => _read.GetScreenshotsByGameIdAsync(gameId, cancellationToken);
+        public Task DeleteScreenshotsByGameIdAsync(int gameId, CancellationToken cancellationToken = default) => _write.DeleteScreenshotsByGameIdAsync(gameId, cancellationToken);
     }
 }

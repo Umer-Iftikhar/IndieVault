@@ -1,73 +1,36 @@
-﻿using IndieVault.Data;
 using IndieVault.Models;
 using IndieVault.Repositories.Interfaces;
-using Microsoft.EntityFrameworkCore;
+using IndieVault.Repositories.Read.Interfaces;
+using IndieVault.Repositories.Write.Interfaces;
 
 namespace IndieVault.Repositories.Implementations
 {
-    public class GameRepository : Repository<Game>, IGameRepository
+    public class GameRepository : IGameRepository
     {
-        public GameRepository(AppDbContext context) : base(context)
-        {
-        }
-        public async Task<List<Game>> GetGamesByDevIdAsync(string devId)
-        {
-            var result = await _context.Games.Where(g => g.DeveloperId == devId)
-                .Include(g => g.Genre)
-                .Include(g => g.Engine)
-                .ToListAsync();
+        private readonly IGameReadRepository _read;
+        private readonly IGameWriteRepository _write;
 
-            return result;
-        }
-        public async Task<Game?> GetGameIfOwnerAsync(int gameId, string userId)
+        public GameRepository(IGameReadRepository read, IGameWriteRepository write)
         {
-            var game = await _context.Games
-                .Where(g => g.Id == gameId && g.DeveloperId == userId)
-                .FirstOrDefaultAsync();
-            return game;
+            _read = read;
+            _write = write;
         }
-        public async Task<Game?> GetGameWithPlatformsAndTagsAsync(int gameId)
-        {
-            var game = await _context.Games
-                .Where(g => g.Id == gameId)
-                .Include(g => g.GamePlatforms)
-                    .ThenInclude(gp => gp.Platform)
-                .Include(g => g.GameTags)
-                    .ThenInclude(gt => gt.Tag)
-                .FirstOrDefaultAsync();
-            return game;
-        }
-        public async Task<Game?> GetGameWithDetailsAsync(int gameId)
-        {
-            var game = await _context.Games
-               .Include(g => g.Developer)
-               .Include(g => g.Genre)
-               .Include(g => g.Engine)
-               .Include(g => g.GamePlatforms)
-                   .ThenInclude(gp => gp.Platform)
-               .Include(g => g.GameTags)
-                   .ThenInclude(gt => gt.Tag)
-               .Include(g => g.Screenshots)
-               .Include(g => g.Reviews)
-                   .ThenInclude(r => r.User)
-               .FirstOrDefaultAsync(g => g.Id == gameId);
-            return game;
-        }
-        public async Task<int> GetGameCountByDevIdAsync(string devId)
-        {
-            return await _context.Games.CountAsync(g => g.DeveloperId == devId);
-        }
-        public async Task<int> CountGamesAsync()
-        {
-            return await _context.Games.CountAsync();
-        }
-        public async Task<bool> GameExistsByGenreIdAsync(int genreId)
-        {
-            return await _context.Games.AnyAsync(g => g.GenreId == genreId);
-        }
-        public async Task<bool> GameExistsByTitleOrExternalIdAsync(string title, int externalId)
-        {
-            return await _context.Games.AnyAsync(g => g.Title == title || g.ExternalApiId == externalId);
-        }
+
+        public Task<Game?> GetByIdAsync(int id, CancellationToken cancellationToken = default) => _read.GetByIdAsync(id, cancellationToken);
+        public Task<bool> ExistsAsync(int id, CancellationToken cancellationToken = default) => _read.ExistsAsync(id, cancellationToken);
+        public Task<List<Game>> GetAllAsync(CancellationToken cancellationToken = default) => _read.GetAllAsync(cancellationToken);
+        public Task<Game> CreateAsync(Game entity, CancellationToken cancellationToken = default) => _write.CreateAsync(entity, cancellationToken);
+        public Task UpdateAsync(Game entity, CancellationToken cancellationToken = default) => _write.UpdateAsync(entity, cancellationToken);
+        public Task DeleteAsync(int id, CancellationToken cancellationToken = default) => _write.DeleteAsync(id, cancellationToken);
+
+        public Task<List<Game>> GetGamesByDevIdAsync(string devId, CancellationToken cancellationToken = default) => _read.GetGamesByDevIdAsync(devId, cancellationToken);
+        public Task<Game?> GetGameIfOwnerAsync(int gameId, string userId, CancellationToken cancellationToken = default) => _read.GetGameIfOwnerAsync(gameId, userId, cancellationToken);
+        public Task<Game?> GetGameWithPlatformsAndTagsAsync(int gameId, CancellationToken cancellationToken = default) => _read.GetGameWithPlatformsAndTagsAsync(gameId, cancellationToken);
+        public Task<Game?> GetGameWithDetailsAsync(int gameId, CancellationToken cancellationToken = default) => _read.GetGameWithDetailsAsync(gameId, cancellationToken);
+        public Task<int> GetGameCountByDevIdAsync(string devId, CancellationToken cancellationToken = default) => _read.GetGameCountByDevIdAsync(devId, cancellationToken);
+        public Task<bool> GameExistsByGenreIdAsync(int genreId, CancellationToken cancellationToken = default) => _read.GameExistsByGenreIdAsync(genreId, cancellationToken);
+        public Task<int> CountGamesAsync(CancellationToken cancellationToken = default) => _read.CountGamesAsync(cancellationToken);
+        public Task<Game?> GetGameByExternalApiIdAsync(int externalApiId, CancellationToken cancellationToken = default) => _read.GetGameByExternalApiIdAsync(externalApiId, cancellationToken);
+        public Task<bool> GameExistsByTitleOrExternalIdAsync(string title, int externalId, CancellationToken cancellationToken = default) => _read.GameExistsByTitleOrExternalIdAsync(title, externalId, cancellationToken);
     }
 }
