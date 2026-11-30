@@ -14,12 +14,12 @@ namespace IndieVault.Controllers
            _gameBrowseService = gameBrowseService;
         }
 
-        public async Task<IActionResult> Index(string? searchTerm, decimal? minPrice, decimal? maxPrice, int? genreId,List<int>? platformIds, SortBy sortBy = SortBy.Newest, int pageNumber = 1, int pageSize = 12)
+        public async Task<IActionResult> Index(string? searchTerm, decimal? minPrice, decimal? maxPrice, int? genreId,List<int>? platformIds, SortBy sortBy = SortBy.Newest, int pageNumber = 1, int pageSize = 12, CancellationToken cancellationToken = default)
         {
-            var (games, totalCount) = await _gameBrowseService.GetBrowseGamesAsync(pageNumber, pageSize, searchTerm, minPrice, maxPrice, genreId, platformIds, sortBy);
-            var genres = await _gameBrowseService.GetGenreListAsync();
-            var platforms = await _gameBrowseService.GetPlatformListAsync();
-            var featuredGames = await _gameBrowseService.GetFeaturedGamesAsync();
+            var (games, totalCount) = await _gameBrowseService.GetBrowseGamesAsync(pageNumber, pageSize, searchTerm, minPrice, maxPrice, genreId, platformIds, sortBy, cancellationToken);
+            var genres = await _gameBrowseService.GetGenreListAsync(cancellationToken);
+            var platforms = await _gameBrowseService.GetPlatformListAsync(cancellationToken);
+            var featuredGames = await _gameBrowseService.GetFeaturedGamesAsync(cancellationToken);
             var viewModel = new GameBrowseViewModel
             {
                 Games = games,

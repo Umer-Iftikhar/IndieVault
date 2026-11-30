@@ -21,7 +21,7 @@ namespace IndieVault.Tests.Controllers
                 ControllerContext = IdentityMocks.ControllerContextFor(IdentityMocks.User())
             };
 
-            var result = await controller.Details(3);
+            var result = await controller.Details(3, CancellationToken.None);
 
             Assert.Same(dto, Assert.IsType<ViewResult>(result).Model);
         }
@@ -36,7 +36,7 @@ namespace IndieVault.Tests.Controllers
                 ControllerContext = IdentityMocks.ControllerContextFor(IdentityMocks.User("player-1", "playerone", "Player"))
             };
 
-            await controller.Details(3);
+            await controller.Details(3, CancellationToken.None);
 
             service.Verify(s => s.GetGameDetailsAsync(3, "player-1"), Times.Once);
         }

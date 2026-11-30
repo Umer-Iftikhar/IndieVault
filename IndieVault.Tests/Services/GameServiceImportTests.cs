@@ -26,7 +26,7 @@ namespace IndieVault.Tests.Services
         {
             var builder = new GameServiceBuilder();
             Game? saved = null;
-            builder.Games.Setup(g => g.CreateAsync(It.IsAny<Game>())).Callback<Game>(g => saved = g).ReturnsAsync((Game g) => g);
+            builder.Games.Setup(g => g.CreateAsync(It.IsAny<Game>())).Callback<Game, CancellationToken>((g, _) => saved = g).ReturnsAsync((Game g, CancellationToken _) => g);
 
             var ok = await builder.Build().CreateGameFromApiAsync(Dto(new DateTime(2011, 4, 18)));
 
@@ -45,7 +45,7 @@ namespace IndieVault.Tests.Services
         {
             var builder = new GameServiceBuilder();
             Game? saved = null;
-            builder.Games.Setup(g => g.CreateAsync(It.IsAny<Game>())).Callback<Game>(g => saved = g).ReturnsAsync((Game g) => g);
+            builder.Games.Setup(g => g.CreateAsync(It.IsAny<Game>())).Callback<Game, CancellationToken>((g, _) => saved = g).ReturnsAsync((Game g, CancellationToken _) => g);
 
             await builder.Build().CreateGameFromApiAsync(Dto(released: null));
 

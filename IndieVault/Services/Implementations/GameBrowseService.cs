@@ -1,41 +1,66 @@
-﻿using IndieVault.DTOs;
+using IndieVault.Caching;
+using IndieVault.DTOs;
 using IndieVault.Enums;
-using IndieVault.Services.Interfaces;
 using IndieVault.Repositories.Interfaces;
+using IndieVault.Repositories.Read.Interfaces;
+using IndieVault.Services.Interfaces;
+using Microsoft.Extensions.Caching.Memory;
 
 namespace IndieVault.Services.Implementations
 {
     public class GameBrowseService : IGameBrowseService
     {
         private readonly IGameBrowseRepository _gameBrowseRepository;
-        public GameBrowseService(IGameBrowseRepository gameBrowseRepository)
+        private readonly IMemoryCache _memoryCache;
+
+        public GameBrowseService(IGameBrowseRepository gameBrowseRepository, IMemoryCache memoryCache)
         {
-           _gameBrowseRepository = gameBrowseRepository;
-        }
-        public async Task<(List<GameBrowseDto> Games, int TotalCount)> GetBrowseGamesAsync(int pageNumber, int pageSize, string? searchTerm, decimal? minPrice, decimal? maxPrice, int? genreId, List<int>? platformIds, SortBy sortBy)
-        {
-            var result = await _gameBrowseRepository.GetPagedGamesAsync(pageNumber, pageSize, searchTerm, minPrice, maxPrice, genreId, platformIds, sortBy); // Call repository method to get paged games
-            return result;
-        }
-        public async Task<IEnumerable<FeaturedGameDto>> GetFeaturedGamesAsync()
-        {
-            // Call repository method to get featured games
-            var result = await _gameBrowseRepository.GetFeaturedGamesAsync();
-            return result;
+            _gameBrowseRepository = gameBrowseRepository;
+            _memoryCache = memoryCache;
         }
 
-        public async Task<List<LookupDto>> GetGenreListAsync()
+        // Search results depend on every filter, so they are always read fresh from the database
+        public async Task<(List<GameBrowseDto> Games, int TotalCount)> GetBrowseGamesAsync(int pageNumber, int pageSize, string? searchTerm, decimal? minPrice, decimal? maxPrice, int? genreId, List<int>? platformIds, SortBy sortBy, CancellationToken cancellationToken = default)
         {
-            // Call repository method to get genre lookups
-            var result = await _gameBrowseRepository.GetGenreLookupsAsync();
-            return result;
+            return await _gameBrowseRepository.GetPagedGamesAsync(pageNumber, pageSize, searchTerm, minPrice, maxPrice, genreId, platformIds, sortBy, cancellationToken);
         }
 
-        public async Task<List<LookupDto>> GetPlatformListAsync()
+        // Cached: the carousel is on every home page load. Cleared when a game is featured, edited, deleted or reviewed.
+        public async Task<IEnumerable<FeaturedGameDto>> GetFeaturedGamesAsync(CancellationToken cancellationToken = default)
         {
-            // Call repository method to get platform lookups
-            var result = await _gameBrowseRepository.GetPlatformLookupsAsync();
-            return result;
+            if (_memoryCache.TryGetValue(CacheKeys.FeaturedGames, out List<FeaturedGameDto>? cached) && cached != null)
+            {
+                return cached;
+            }
+
+            var featuredGames = (await _gameBrowseRepository.GetFeaturedGamesAsync(cancellationToken)).ToList();
+            _memoryCache.Set(CacheKeys.FeaturedGames, featuredGames, CacheKeys.FeaturedGamesDuration);
+            return featuredGames;
+        }
+
+        // Cached: the filter lists rarely change. Cleared when an admin adds or deletes a genre.
+        public async Task<List<LookupDto>> GetGenreListAsync(CancellationToken cancellationToken = default)
+        {
+            if (_memoryCache.TryGetValue(CacheKeys.GenreLookups, out List<LookupDto>? cached) && cached != null)
+            {
+                return cached;
+            }
+
+            var genres = await _gameBrowseRepository.GetGenreLookupsAsync(cancellationToken);
+            _memoryCache.Set(CacheKeys.GenreLookups, genres, CacheKeys.LookupDuration);
+            return genres;
+        }
+
+        public async Task<List<LookupDto>> GetPlatformListAsync(CancellationToken cancellationToken = default)
+        {
+            if (_memoryCache.TryGetValue(CacheKeys.PlatformLookups, out List<LookupDto>? cached) && cached != null)
+            {
+                return cached;
+            }
+
+            var platforms = await _gameBrowseRepository.GetPlatformLookupsAsync(cancellationToken);
+            _memoryCache.Set(CacheKeys.PlatformLookups, platforms, CacheKeys.LookupDuration);
+            return platforms;
         }
     }
 }

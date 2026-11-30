@@ -1,4 +1,4 @@
-﻿using System.Net.Http.Json;
+using System.Net.Http.Json;
 using IndieVault.DTOs;
 using IndieVault.Services.Interfaces.ExternalApis;
 
@@ -13,7 +13,7 @@ namespace IndieVault.Services.Implementations.ExternalApis
             _httpclient = httpClient;
             _logger = logger;
         }
-        public async Task<GitHubProfileDto?> GetProfileAsync(string username) 
+        public async Task<GitHubProfileDto?> GetProfileAsync(string username, CancellationToken cancellationToken = default) 
         {
             try
             {
@@ -24,7 +24,7 @@ namespace IndieVault.Services.Implementations.ExternalApis
                 _logger.LogInformation("Fetching GitHub profile for user: {Username}", username);
 
                 // Make the API call and handle potential null response
-                var result = await _httpclient.GetFromJsonAsync<GitHubUserDto>(address);
+                var result = await _httpclient.GetFromJsonAsync<GitHubUserDto>(address, cancellationToken);
 
                 if (result == null)
                 {
@@ -38,7 +38,7 @@ namespace IndieVault.Services.Implementations.ExternalApis
                 _logger.LogInformation("Fetching GitHub repositories for user: {Username}", username);
 
                 // Make the API call and handle potential null response
-                List<GitHubRepoDto> repoResult = await _httpclient.GetFromJsonAsync<List<GitHubRepoDto>>(repos);
+                List<GitHubRepoDto> repoResult = await _httpclient.GetFromJsonAsync<List<GitHubRepoDto>>(repos, cancellationToken);
 
                 if (repoResult == null) 
                 {

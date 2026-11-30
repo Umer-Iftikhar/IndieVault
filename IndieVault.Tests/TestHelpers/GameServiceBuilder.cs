@@ -2,6 +2,7 @@ using IndieVault.Models;
 using IndieVault.Repositories.Interfaces;
 using IndieVault.Services.Implementations;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 
@@ -37,13 +38,14 @@ namespace IndieVault.Tests.TestHelpers
             Screenshots.Object,
             Wishlists.Object,
             Reviews.Object,
-            NullLogger<GameService>.Instance);
+            NullLogger<GameService>.Instance,
+            new MemoryCache(new MemoryCacheOptions()));
 
         // Makes CreateAsync behave like the database: assigns an id and returns the entity.
         public GameServiceBuilder AssignIdOnCreate(int id)
         {
-            Games.Setup(g => g.CreateAsync(It.IsAny<Game>()))
-                .ReturnsAsync((Game game) => { game.Id = id; return game; });
+            Games.Setup(g => g.CreateAsync(It.IsAny<Game>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync((Game game, CancellationToken _) => { game.Id = id; return game; });
             return this;
         }
     }

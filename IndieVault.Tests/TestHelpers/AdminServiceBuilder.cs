@@ -1,5 +1,7 @@
 using IndieVault.Repositories.Interfaces;
+using IndieVault.Repositories.Read.Interfaces;
 using IndieVault.Services.Implementations;
+using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 
@@ -13,6 +15,6 @@ namespace IndieVault.Tests.TestHelpers
         public Mock<IAdminStatisticsRepository> Statistics { get; } = new();
 
         public AdminService Build() => new(Reviews.Object, Games.Object, Genres.Object, Statistics.Object,
-            NullLogger<AdminService>.Instance);
+            NullLogger<AdminService>.Instance, new MemoryCache(new MemoryCacheOptions()));
     }
 }

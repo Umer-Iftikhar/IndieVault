@@ -182,7 +182,7 @@ namespace IndieVault.Tests.Services
             builder.Games.Setup(g => g.GetGameWithPlatformsAndTagsAsync(5)).ReturnsAsync(OwnedGame());
             List<Screenshot>? added = null;
             builder.Screenshots.Setup(s => s.AddScreenshotsAsync(It.IsAny<List<Screenshot>>()))
-                .Callback<List<Screenshot>>(l => added = l)
+                .Callback<List<Screenshot>, CancellationToken>((l, _) => added = l)
                 .Returns(Task.CompletedTask);
 
             await builder.Build().UpdateGameAsync(

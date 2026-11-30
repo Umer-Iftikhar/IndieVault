@@ -1,4 +1,4 @@
-﻿using IndieVault.DTOs;
+using IndieVault.DTOs;
 using IndieVault.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -17,32 +17,32 @@ namespace IndieVault.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Add([FromBody] WishlistRequestDto dto)
+        public async Task<IActionResult> Add([FromBody] WishlistRequestDto dto, CancellationToken cancellationToken)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
-            await _wishlistService.AddToWishlistAsync(dto.GameId, userId!);
+            await _wishlistService.AddToWishlistAsync(dto.GameId, userId!, cancellationToken);
 
             return Json(new { success = true, message = "Game added to your wishlist!" });
         }
 
         [HttpPost]
-        public async Task<IActionResult> Remove([FromBody] WishlistRequestDto dto)
+        public async Task<IActionResult> Remove([FromBody] WishlistRequestDto dto, CancellationToken cancellationToken)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
             // Check if the game is in the user's wishlist before attempting to remove it
-            await _wishlistService.RemoveFromWishlistAsync(dto.GameId, userId!);
+            await _wishlistService.RemoveFromWishlistAsync(dto.GameId, userId!, cancellationToken);
 
             return Json (new { success = true, message = "Game removed from your wishlist." });
         }
 
         [HttpGet]
-        public async Task<IActionResult> ViewWishlist ()
+        public async Task<IActionResult> ViewWishlist (CancellationToken cancellationToken)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             
-            var wishlistGames = await _wishlistService.GetUserWishlistAsync(userId!);
+            var wishlistGames = await _wishlistService.GetUserWishlistAsync(userId!, cancellationToken);
 
             return View(wishlistGames);
         }
