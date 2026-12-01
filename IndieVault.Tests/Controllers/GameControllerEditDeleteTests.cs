@@ -43,7 +43,7 @@ namespace IndieVault.Tests.Controllers
         [Fact]
         public async Task Delete_DeletesForCurrentUserAndRedirectsToMyGames()
         {
-            var result = await _controller.Delete(5);
+            var result = await _controller.Delete(5, CancellationToken.None);
 
             Assert.Equal(nameof(GameController.MyGames), Assert.IsType<RedirectToActionResult>(result).ActionName);
             _gameService.Verify(s => s.DeleteGameAsync(5, "dev-1"), Times.Once);
@@ -62,7 +62,7 @@ namespace IndieVault.Tests.Controllers
                 SelectedTagIds = new List<int> { 2 }
             });
 
-            var result = await _controller.Edit(5);
+            var result = await _controller.Edit(5, CancellationToken.None);
 
             var model = Assert.IsType<GameEditViewModel>(Assert.IsType<ViewResult>(result).Model);
             Assert.Equal(5, model.Id);
@@ -79,7 +79,7 @@ namespace IndieVault.Tests.Controllers
         {
             _controller.ModelState.AddModelError("Price", "Price must be greater than 0.");
 
-            var result = await _controller.Edit(EditModel());
+            var result = await _controller.Edit(EditModel(), CancellationToken.None);
 
             Assert.IsType<ViewResult>(result);
             _gameService.Verify(s => s.UpdateGameAsync(It.IsAny<GameUpdateDto>(), It.IsAny<string>()), Times.Never);
@@ -88,7 +88,7 @@ namespace IndieVault.Tests.Controllers
         [Fact]
         public async Task Edit_Post_MoreThanFiveScreenshots_AddsError()
         {
-            var result = await _controller.Edit(EditModel(screenshots: 6));
+            var result = await _controller.Edit(EditModel(screenshots: 6), CancellationToken.None);
 
             Assert.IsType<ViewResult>(result);
             Assert.False(_controller.ModelState.IsValid);
@@ -98,7 +98,7 @@ namespace IndieVault.Tests.Controllers
         [Fact]
         public async Task Edit_Post_Valid_UpdatesAndRedirectsToMyGames()
         {
-            var result = await _controller.Edit(EditModel());
+            var result = await _controller.Edit(EditModel(), CancellationToken.None);
 
             Assert.Equal(nameof(GameController.MyGames), Assert.IsType<RedirectToActionResult>(result).ActionName);
             _gameService.Verify(s => s.UpdateGameAsync(

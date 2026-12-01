@@ -52,8 +52,8 @@ namespace IndieVault.Tests.Services
             var builder = new GameServiceBuilder().WithWebRoot(webRoot.Path);
             Game? created = null;
             builder.Games.Setup(g => g.CreateAsync(It.IsAny<Game>()))
-                .Callback<Game>(g => created = g)
-                .ReturnsAsync((Game g) => { g.Id = 7; return g; });
+                .Callback<Game, CancellationToken>((g, _) => created = g)
+                .ReturnsAsync((Game g, CancellationToken _) => { g.Id = 7; return g; });
 
             await builder.Build().UploadGameAsync(UploadDto(new UploadFiles()), "dev-1");
 
@@ -73,7 +73,7 @@ namespace IndieVault.Tests.Services
             using var webRoot = new TempWebRoot();
             var builder = new GameServiceBuilder().WithWebRoot(webRoot.Path).AssignIdOnCreate(7);
             Game? updated = null;
-            builder.Games.Setup(g => g.UpdateAsync(It.IsAny<Game>())).Callback<Game>(g => updated = g).Returns(Task.CompletedTask);
+            builder.Games.Setup(g => g.UpdateAsync(It.IsAny<Game>())).Callback<Game, CancellationToken>((g, _) => updated = g).Returns(Task.CompletedTask);
 
             await builder.Build().UploadGameAsync(
                 UploadDto(new UploadFiles { Cover = FakeFormFile.Create("box-art.png") }), "dev-1");
@@ -89,7 +89,7 @@ namespace IndieVault.Tests.Services
             var builder = new GameServiceBuilder().WithWebRoot(webRoot.Path).AssignIdOnCreate(9);
             List<Screenshot>? saved = null;
             builder.Screenshots.Setup(s => s.AddScreenshotsAsync(It.IsAny<List<Screenshot>>()))
-                .Callback<List<Screenshot>>(list => saved = list)
+                .Callback<List<Screenshot>, CancellationToken>((list, _) => saved = list)
                 .Returns(Task.CompletedTask);
             var files = new UploadFiles
             {

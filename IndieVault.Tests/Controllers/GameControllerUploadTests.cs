@@ -47,7 +47,7 @@ namespace IndieVault.Tests.Controllers
         [Fact]
         public async Task Upload_Get_ReturnsFormWithLookupsLoaded()
         {
-            var result = await _controller.Upload();
+            var result = await _controller.Upload(CancellationToken.None);
 
             var view = Assert.IsType<ViewResult>(result);
             var model = Assert.IsType<GameUploadViewModel>(view.Model);
@@ -62,7 +62,7 @@ namespace IndieVault.Tests.Controllers
         {
             _controller.ModelState.AddModelError("Title", "Required");
 
-            var result = await _controller.Upload(Model());
+            var result = await _controller.Upload(Model(), CancellationToken.None);
 
             var view = Assert.IsType<ViewResult>(result);
             Assert.NotEmpty(Assert.IsType<GameUploadViewModel>(view.Model).Genres);
@@ -72,7 +72,7 @@ namespace IndieVault.Tests.Controllers
         [Fact]
         public async Task Upload_Post_MoreThanFiveScreenshots_AddsErrorAndDoesNotUpload()
         {
-            var result = await _controller.Upload(Model(screenshots: 6));
+            var result = await _controller.Upload(Model(screenshots: 6), CancellationToken.None);
 
             Assert.IsType<ViewResult>(result);
             Assert.Equal("Maximum 5 screenshots allowed.", _controller.ModelState["Screenshots"]!.Errors.Single().ErrorMessage);
@@ -84,7 +84,7 @@ namespace IndieVault.Tests.Controllers
         {
             var model = Model(screenshots: 5);
 
-            var result = await _controller.Upload(model);
+            var result = await _controller.Upload(model, CancellationToken.None);
 
             var redirect = Assert.IsType<RedirectToActionResult>(result);
             Assert.Equal(nameof(GameController.MyGames), redirect.ActionName);
@@ -102,7 +102,7 @@ namespace IndieVault.Tests.Controllers
             var games = new List<MyGameDto> { new() { Id = 1, Title = "Celeste" } };
             _gameService.Setup(s => s.GetMyGamesAsync("dev-1")).ReturnsAsync(games);
 
-            var result = await _controller.MyGames();
+            var result = await _controller.MyGames(CancellationToken.None);
 
             Assert.Same(games, Assert.IsType<ViewResult>(result).Model);
         }

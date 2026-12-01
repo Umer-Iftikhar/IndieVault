@@ -33,7 +33,7 @@ namespace IndieVault.Tests.Controllers
         {
             _userManager.Setup(u => u.FindByIdAsync("missing")).ReturnsAsync((ApplicationUser?)null);
 
-            Assert.IsType<NotFoundResult>(await _controller.Profile("missing"));
+            Assert.IsType<NotFoundResult>(await _controller.Profile("missing", CancellationToken.None));
         }
 
         [Fact]
@@ -48,7 +48,7 @@ namespace IndieVault.Tests.Controllers
             _gitHub.Setup(g => g.GetProfileAsync("umer")).ReturnsAsync(github);
             _games.Setup(g => g.GetDevGameCountAsync("dev-1")).ReturnsAsync(3);
 
-            var result = await _controller.Profile("dev-1");
+            var result = await _controller.Profile("dev-1", CancellationToken.None);
 
             var model = Assert.IsType<DevProfileViewModel>(Assert.IsType<ViewResult>(result).Model);
             Assert.Equal("dev-1", model.UserId);
@@ -65,7 +65,7 @@ namespace IndieVault.Tests.Controllers
             _userManager.Setup(u => u.GetUserAsync(It.IsAny<ClaimsPrincipal>()))
                 .ReturnsAsync(new ApplicationUser { Id = "dev-1", GithubUserName = "umer" });
 
-            var result = await _controller.EditProfile();
+            var result = await _controller.EditProfile(CancellationToken.None);
 
             var model = Assert.IsType<EditProfileViewModel>(Assert.IsType<ViewResult>(result).Model);
             Assert.Equal("umer", model.GithubUserName);
@@ -76,7 +76,7 @@ namespace IndieVault.Tests.Controllers
         {
             _userManager.Setup(u => u.GetUserAsync(It.IsAny<ClaimsPrincipal>())).ReturnsAsync((ApplicationUser?)null);
 
-            Assert.IsType<NotFoundResult>(await _controller.EditProfile());
+            Assert.IsType<NotFoundResult>(await _controller.EditProfile(CancellationToken.None));
         }
 
         [Fact]
@@ -86,7 +86,7 @@ namespace IndieVault.Tests.Controllers
             _userManager.Setup(u => u.GetUserAsync(It.IsAny<ClaimsPrincipal>())).ReturnsAsync(user);
             _userManager.Setup(u => u.UpdateAsync(user)).ReturnsAsync(IdentityResult.Success);
 
-            var result = await _controller.EditProfile(new EditProfileViewModel { GithubUserName = "Umer-Iftikhar" });
+            var result = await _controller.EditProfile(new EditProfileViewModel { GithubUserName = "Umer-Iftikhar" }, CancellationToken.None);
 
             var redirect = Assert.IsType<RedirectToActionResult>(result);
             Assert.Equal("Profile", redirect.ActionName);
@@ -102,7 +102,7 @@ namespace IndieVault.Tests.Controllers
             _userManager.Setup(u => u.UpdateAsync(user))
                 .ReturnsAsync(IdentityResult.Failed(new IdentityError { Description = "Concurrency failure." }));
 
-            var result = await _controller.EditProfile(new EditProfileViewModel { GithubUserName = "x" });
+            var result = await _controller.EditProfile(new EditProfileViewModel { GithubUserName = "x" }, CancellationToken.None);
 
             Assert.IsType<ViewResult>(result);
             Assert.Contains(_controller.ModelState[string.Empty]!.Errors, e => e.ErrorMessage == "Concurrency failure.");
@@ -113,7 +113,7 @@ namespace IndieVault.Tests.Controllers
         {
             _controller.ModelState.AddModelError("GithubUserName", "Too long");
 
-            var result = await _controller.EditProfile(new EditProfileViewModel { GithubUserName = new string('x', 101) });
+            var result = await _controller.EditProfile(new EditProfileViewModel { GithubUserName = new string('x', 101) }, CancellationToken.None);
 
             Assert.IsType<ViewResult>(result);
             _userManager.Verify(u => u.UpdateAsync(It.IsAny<ApplicationUser>()), Times.Never);

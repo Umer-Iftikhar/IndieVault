@@ -25,7 +25,7 @@ namespace IndieVault.Controllers
             _gameService = gameService;
         }
         [HttpGet]
-        public async Task<IActionResult> RegisterPlayer()
+        public async Task<IActionResult> RegisterPlayer(CancellationToken cancellationToken)
         {
             // User is the ClaimsPrincipal built into every controller, representing the current HTTP request's user.
             if (_signInManager.IsSignedIn(User))
@@ -35,7 +35,7 @@ namespace IndieVault.Controllers
             return View();
         }
         [HttpPost]
-        public async Task<IActionResult> RegisterPlayer(RegisterViewModel model)
+        public async Task<IActionResult> RegisterPlayer(RegisterViewModel model, CancellationToken cancellationToken)
         {
             if (!ModelState.IsValid)
             {
@@ -60,7 +60,7 @@ namespace IndieVault.Controllers
             return View(model);
         }
         [HttpGet]
-        public async Task<IActionResult> RegisterGameDev()
+        public async Task<IActionResult> RegisterGameDev(CancellationToken cancellationToken)
         {
             // User is the ClaimsPrincipal built into every controller, representing the current HTTP request's user.
             if (_signInManager.IsSignedIn(User))
@@ -70,7 +70,7 @@ namespace IndieVault.Controllers
             return View();
         }
         [HttpPost]
-        public async Task<IActionResult> RegisterGameDev(RegisterViewModel model)
+        public async Task<IActionResult> RegisterGameDev(RegisterViewModel model, CancellationToken cancellationToken)
         {
             if (!ModelState.IsValid)
             {
@@ -96,7 +96,7 @@ namespace IndieVault.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Login()
+        public async Task<IActionResult> Login(CancellationToken cancellationToken)
         {
             // User is the ClaimsPrincipal built into every controller, representing the current HTTP request's user.
             if (_signInManager.IsSignedIn(User))
@@ -106,7 +106,7 @@ namespace IndieVault.Controllers
             return View();
         }
         [HttpPost]
-        public async Task<IActionResult> Login(LoginViewModel model)
+        public async Task<IActionResult> Login(LoginViewModel model, CancellationToken cancellationToken)
         {
             if (!ModelState.IsValid)
             {
@@ -133,7 +133,7 @@ namespace IndieVault.Controllers
 
         [Authorize]
         [HttpPost]
-        public async Task<IActionResult> Logout()
+        public async Task<IActionResult> Logout(CancellationToken cancellationToken)
         {
             await _signInManager.SignOutAsync();
             return RedirectToAction("Index", "Home");
@@ -149,7 +149,7 @@ namespace IndieVault.Controllers
 
         [Authorize]
         [HttpGet]
-        public async Task<IActionResult> Profile(string userId)
+        public async Task<IActionResult> Profile(string userId, CancellationToken cancellationToken)
         {
             var user = await _userManager.FindByIdAsync(userId);
             if (user == null)
@@ -160,10 +160,10 @@ namespace IndieVault.Controllers
             GitHubProfileDto? git = null;
             if (user.GithubUserName != null)
             {
-                git = await _gitHubService.GetProfileAsync(user.GithubUserName);
+                git = await _gitHubService.GetProfileAsync(user.GithubUserName, cancellationToken);
             }
 
-            var totalGames = await _gameService.GetDevGameCountAsync(userId);
+            var totalGames = await _gameService.GetDevGameCountAsync(userId, cancellationToken);
 
             var model = new DevProfileViewModel
             {
@@ -179,7 +179,7 @@ namespace IndieVault.Controllers
 
         [Authorize]
         [HttpGet]
-        public async Task<IActionResult> EditProfile()
+        public async Task<IActionResult> EditProfile(CancellationToken cancellationToken)
         {
             var user = await _userManager.GetUserAsync(User);
             if (user == null)
@@ -198,7 +198,7 @@ namespace IndieVault.Controllers
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> EditProfile(EditProfileViewModel model)
+        public async Task<IActionResult> EditProfile(EditProfileViewModel model, CancellationToken cancellationToken)
         {
             if (!ModelState.IsValid)
             {

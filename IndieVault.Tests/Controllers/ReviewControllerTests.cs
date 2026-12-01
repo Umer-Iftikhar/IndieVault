@@ -34,7 +34,7 @@ namespace IndieVault.Tests.Controllers
             _service.Setup(s => s.HasUserReviewedAsync(3, "player-1")).ReturnsAsync(true);
             var controller = Controller();
 
-            var result = await controller.Create(3);
+            var result = await controller.Create(3, CancellationToken.None);
 
             AssertRedirectsToGame(result, 3);
             Assert.Equal("You have already reviewed this game.", controller.TempData["ErrorMessage"]);
@@ -45,7 +45,7 @@ namespace IndieVault.Tests.Controllers
         {
             _service.Setup(s => s.HasUserReviewedAsync(3, "player-1")).ReturnsAsync(false);
 
-            var result = await Controller().Create(3);
+            var result = await Controller().Create(3, CancellationToken.None);
 
             var model = Assert.IsType<ReviewViewModel>(Assert.IsType<ViewResult>(result).Model);
             Assert.Equal(3, model.GameId);
@@ -58,7 +58,7 @@ namespace IndieVault.Tests.Controllers
             var controller = Controller();
             controller.ModelState.AddModelError("Rating", "Rating must be between 1 and 5.");
 
-            var result = await controller.Create(new ReviewViewModel { GameId = 3, Rating = 9 });
+            var result = await controller.Create(new ReviewViewModel { GameId = 3, Rating = 9 }, CancellationToken.None);
 
             Assert.IsType<ViewResult>(result);
             _service.Verify(s => s.CreateReviewAsync(It.IsAny<CreateReviewDto>(), It.IsAny<string>()), Times.Never);
@@ -69,7 +69,7 @@ namespace IndieVault.Tests.Controllers
         {
             _service.Setup(s => s.HasUserReviewedAsync(3, "player-1")).ReturnsAsync(true);
 
-            var result = await Controller().Create(new ReviewViewModel { GameId = 3, Rating = 5 });
+            var result = await Controller().Create(new ReviewViewModel { GameId = 3, Rating = 5 }, CancellationToken.None);
 
             AssertRedirectsToGame(result, 3);
             _service.Verify(s => s.CreateReviewAsync(It.IsAny<CreateReviewDto>(), It.IsAny<string>()), Times.Never);
@@ -80,7 +80,7 @@ namespace IndieVault.Tests.Controllers
         {
             _service.Setup(s => s.HasUserReviewedAsync(3, "player-1")).ReturnsAsync(false);
 
-            var result = await Controller().Create(new ReviewViewModel { GameId = 3, Rating = 5, Comment = "Loved it" });
+            var result = await Controller().Create(new ReviewViewModel { GameId = 3, Rating = 5, Comment = "Loved it" }, CancellationToken.None);
 
             AssertRedirectsToGame(result, 3);
             _service.Verify(s => s.CreateReviewAsync(
@@ -94,7 +94,7 @@ namespace IndieVault.Tests.Controllers
         {
             var controller = Controller("user-1", role);
 
-            var result = await controller.Delete(10, gameId: 3);
+            var result = await controller.Delete(10, gameId: 3, CancellationToken.None);
 
             AssertRedirectsToGame(result, 3);
             _service.Verify(s => s.DeleteReviewAsync(10, "user-1", expectedAdmin), Times.Once);

@@ -1,6 +1,7 @@
 using System.Text.Json;
 using IndieVault.DTOs;
 using IndieVault.Repositories.Interfaces;
+using IndieVault.Repositories.Read.Interfaces;
 using IndieVault.Services.Interfaces;
 using IndieVault.Services.Interfaces.ExternalApis;
 using Microsoft.Extensions.Caching.Memory;

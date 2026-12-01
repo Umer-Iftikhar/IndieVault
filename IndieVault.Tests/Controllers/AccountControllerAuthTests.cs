@@ -48,7 +48,7 @@ namespace IndieVault.Tests.Controllers
         {
             _signInManager.Setup(s => s.IsSignedIn(It.IsAny<System.Security.Claims.ClaimsPrincipal>())).Returns(true);
 
-            AssertRedirectsHome(await _controller.RegisterPlayer());
+            AssertRedirectsHome(await _controller.RegisterPlayer(CancellationToken.None));
         }
 
         [Fact]
@@ -56,7 +56,7 @@ namespace IndieVault.Tests.Controllers
         {
             _signInManager.Setup(s => s.IsSignedIn(It.IsAny<System.Security.Claims.ClaimsPrincipal>())).Returns(false);
 
-            Assert.IsType<ViewResult>(await _controller.RegisterPlayer());
+            Assert.IsType<ViewResult>(await _controller.RegisterPlayer(CancellationToken.None));
         }
 
         [Fact]
@@ -65,7 +65,7 @@ namespace IndieVault.Tests.Controllers
             _controller.ModelState.AddModelError("Email", "Required");
             var model = Registration();
 
-            var result = await _controller.RegisterPlayer(model);
+            var result = await _controller.RegisterPlayer(model, CancellationToken.None);
 
             var view = Assert.IsType<ViewResult>(result);
             Assert.Same(model, view.Model);
@@ -78,7 +78,7 @@ namespace IndieVault.Tests.Controllers
             _userManager.Setup(u => u.CreateAsync(It.IsAny<ApplicationUser>(), "Passw0rd!"))
                 .ReturnsAsync(IdentityResult.Success);
 
-            var result = await _controller.RegisterPlayer(Registration());
+            var result = await _controller.RegisterPlayer(Registration(), CancellationToken.None);
 
             AssertRedirectsHome(result);
             _userManager.Verify(u => u.AddToRoleAsync(
@@ -92,7 +92,7 @@ namespace IndieVault.Tests.Controllers
             _userManager.Setup(u => u.CreateAsync(It.IsAny<ApplicationUser>(), It.IsAny<string>()))
                 .ReturnsAsync(IdentityResult.Success);
 
-            var result = await _controller.RegisterGameDev(Registration());
+            var result = await _controller.RegisterGameDev(Registration(), CancellationToken.None);
 
             AssertRedirectsHome(result);
             _userManager.Verify(u => u.AddToRoleAsync(It.IsAny<ApplicationUser>(), "GameDev"), Times.Once);
@@ -105,7 +105,7 @@ namespace IndieVault.Tests.Controllers
             _userManager.Setup(u => u.CreateAsync(It.IsAny<ApplicationUser>(), It.IsAny<string>()))
                 .ReturnsAsync(IdentityResult.Failed(new IdentityError { Description = "Email is already taken." }));
 
-            var result = await _controller.RegisterPlayer(Registration());
+            var result = await _controller.RegisterPlayer(Registration(), CancellationToken.None);
 
             Assert.IsType<ViewResult>(result);
             Assert.False(_controller.ModelState.IsValid);
@@ -118,7 +118,7 @@ namespace IndieVault.Tests.Controllers
         {
             _userManager.Setup(u => u.FindByEmailAsync(It.IsAny<string>())).ReturnsAsync((ApplicationUser?)null);
 
-            var result = await _controller.Login(new LoginViewModel { Email = "nobody@indievault.test", Password = "Passw0rd!" });
+            var result = await _controller.Login(new LoginViewModel { Email = "nobody@indievault.test", Password = "Passw0rd!" }, CancellationToken.None);
 
             Assert.IsType<ViewResult>(result);
             Assert.Contains(_controller.ModelState[string.Empty]!.Errors, e => e.ErrorMessage == "Invalid login attempt.");
@@ -132,7 +132,7 @@ namespace IndieVault.Tests.Controllers
             _signInManager.Setup(s => s.PasswordSignInAsync("umer", "Passw0rd!", false, true))
                 .ReturnsAsync(IdentitySignInResult.Success);
 
-            var result = await _controller.Login(new LoginViewModel { Email = "umer@indievault.test", Password = "Passw0rd!" });
+            var result = await _controller.Login(new LoginViewModel { Email = "umer@indievault.test", Password = "Passw0rd!" }, CancellationToken.None);
 
             AssertRedirectsHome(result);
             _signInManager.Verify(s => s.PasswordSignInAsync("umer", "Passw0rd!", false, true), Times.Once);
@@ -146,7 +146,7 @@ namespace IndieVault.Tests.Controllers
             _signInManager.Setup(s => s.PasswordSignInAsync(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool>(), It.IsAny<bool>()))
                 .ReturnsAsync(IdentitySignInResult.Failed);
 
-            var result = await _controller.Login(new LoginViewModel { Email = "umer@indievault.test", Password = "wrong" });
+            var result = await _controller.Login(new LoginViewModel { Email = "umer@indievault.test", Password = "wrong" }, CancellationToken.None);
 
             Assert.IsType<ViewResult>(result);
             Assert.False(_controller.ModelState.IsValid);
@@ -155,7 +155,7 @@ namespace IndieVault.Tests.Controllers
         [Fact]
         public async Task Logout_SignsOutAndRedirectsHome()
         {
-            var result = await _controller.Logout();
+            var result = await _controller.Logout(CancellationToken.None);
 
             AssertRedirectsHome(result);
             _signInManager.Verify(s => s.SignOutAsync(), Times.Once);

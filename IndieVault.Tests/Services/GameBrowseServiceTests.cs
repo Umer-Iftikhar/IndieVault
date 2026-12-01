@@ -1,7 +1,9 @@
 using IndieVault.DTOs;
 using IndieVault.Enums;
 using IndieVault.Repositories.Interfaces;
+using IndieVault.Repositories.Read.Interfaces;
 using IndieVault.Services.Implementations;
+using Microsoft.Extensions.Caching.Memory;
 using Moq;
 
 namespace IndieVault.Tests.Services
@@ -11,7 +13,7 @@ namespace IndieVault.Tests.Services
         private readonly Mock<IGameBrowseRepository> _repository = new();
         private readonly GameBrowseService _service;
 
-        public GameBrowseServiceTests() => _service = new GameBrowseService(_repository.Object);
+        public GameBrowseServiceTests() => _service = new GameBrowseService(_repository.Object, new MemoryCache(new MemoryCacheOptions()));
 
         [Fact]
         public async Task GetBrowseGamesAsync_PassesEveryFilterToRepository()
@@ -31,9 +33,9 @@ namespace IndieVault.Tests.Services
         public async Task GetFeaturedGamesAsync_ReturnsRepositoryResult()
         {
             var featured = new List<FeaturedGameDto> { new() { Id = 1, Title = "Featured" } };
-            _repository.Setup(r => r.GetFeaturedGamesAsync()).ReturnsAsync(featured);
+            _repository.Setup(r => r.GetFeaturedGamesAsync(It.IsAny<CancellationToken>())).ReturnsAsync(featured);
 
-            Assert.Same(featured, await _service.GetFeaturedGamesAsync());
+            Assert.Equal(featured, await _service.GetFeaturedGamesAsync());
         }
 
         [Fact]

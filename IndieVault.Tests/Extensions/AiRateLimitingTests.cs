@@ -25,6 +25,7 @@ namespace IndieVault.Tests.Extensions
                     .ConfigureServices(services =>
                     {
                         services.AddRouting();
+                        services.AddAppRateLimiting();
                         services.AddAiRateLimiting();
                     })
                     .Configure(app =>

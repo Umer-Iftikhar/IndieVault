@@ -1,4 +1,4 @@
-﻿using IndieVault.DTOs;
+using IndieVault.DTOs;
 using IndieVault.Services.Interfaces;
 using IndieVault.ViewModels;
 using Microsoft.AspNetCore.Authorization;
@@ -20,13 +20,13 @@ namespace IndieVault.Controllers
 
         [HttpGet]
         [Authorize(Roles ="Player")]
-        public async Task<IActionResult> Create(int id)
+        public async Task<IActionResult> Create(int id, CancellationToken cancellationToken)
         {
-            await _reviewService.GetReviewFormAsync(id);
+            await _reviewService.GetReviewFormAsync(id, cancellationToken);
 
             var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier); // Getting the user ID from claims
 
-            bool alreadyReviewed = await _reviewService.HasUserReviewedAsync(id, currentUserId!); // Check if the user has already reviewed this game
+            bool alreadyReviewed = await _reviewService.HasUserReviewedAsync(id, currentUserId!, cancellationToken); // Check if the user has already reviewed this game
             if (alreadyReviewed)
             {
                 TempData["ErrorMessage"] = "You have already reviewed this game.";
@@ -43,7 +43,7 @@ namespace IndieVault.Controllers
 
         [HttpPost]
         [Authorize(Roles = "Player")]
-        public async Task<IActionResult> Create(ReviewViewModel viewModel)
+        public async Task<IActionResult> Create(ReviewViewModel viewModel, CancellationToken cancellationToken)
         {
             if (!ModelState.IsValid)
             {
@@ -51,7 +51,7 @@ namespace IndieVault.Controllers
             }
 
             var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier); // Getting the user ID from claims
-            bool alreadyReviewed = await _reviewService.HasUserReviewedAsync(viewModel.GameId, currentUserId!);
+            bool alreadyReviewed = await _reviewService.HasUserReviewedAsync(viewModel.GameId, currentUserId!, cancellationToken);
 
             if (alreadyReviewed) // Double-checking on POST to prevent any bypass of the GET check (e.g., via direct POST request)
             {
@@ -65,7 +65,7 @@ namespace IndieVault.Controllers
                 Comment = viewModel.Comment
             };
 
-            await _reviewService.CreateReviewAsync(createReviewDto, currentUserId!); 
+            await _reviewService.CreateReviewAsync(createReviewDto, currentUserId!, cancellationToken); 
 
             return RedirectToAction("Details", "Game", new { id = viewModel.GameId }); // Redirecting back to the Game Details page after successful review creation
         }
@@ -73,7 +73,7 @@ namespace IndieVault.Controllers
         [HttpPost]
         [Authorize] // Ensures only logged-in users can even hit this logic
         [ValidateAntiForgeryToken] 
-        public async Task<IActionResult> Delete(int id, int gameId)
+        public async Task<IActionResult> Delete(int id, int gameId, CancellationToken cancellationToken)
         {
             // Fetch the review
             if (!ModelState.IsValid)  // Basic validation check, though we only have the review ID here
@@ -86,7 +86,7 @@ namespace IndieVault.Controllers
             bool isAdmin = User.IsInRole("Admin");
 
             // Attempt to delete the review
-            await _reviewService.DeleteReviewAsync(id, currentUserId!, isAdmin);
+            await _reviewService.DeleteReviewAsync(id, currentUserId!, isAdmin, cancellationToken);
 
             // Let the user know it worked
             TempData["Message"] = "Review removed successfully.";

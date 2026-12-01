@@ -31,7 +31,7 @@ namespace IndieVault.Tests.Controllers
         [Fact]
         public async Task Add_AddsForCurrentPlayerAndReturnsSuccessJson()
         {
-            var result = await _controller.Add(new WishlistRequestDto { GameId = 3 });
+            var result = await _controller.Add(new WishlistRequestDto { GameId = 3 }, CancellationToken.None);
 
             var (success, message) = ReadJson(result);
             Assert.True(success);
@@ -42,7 +42,7 @@ namespace IndieVault.Tests.Controllers
         [Fact]
         public async Task Remove_RemovesForCurrentPlayerAndReturnsSuccessJson()
         {
-            var result = await _controller.Remove(new WishlistRequestDto { GameId = 3 });
+            var result = await _controller.Remove(new WishlistRequestDto { GameId = 3 }, CancellationToken.None);
 
             var (success, message) = ReadJson(result);
             Assert.True(success);
@@ -56,7 +56,7 @@ namespace IndieVault.Tests.Controllers
             var items = new List<WishlistItemDto> { new() { GameId = 3, Title = "Celeste" } };
             _service.Setup(s => s.GetUserWishlistAsync("player-1")).ReturnsAsync(items);
 
-            var result = await _controller.ViewWishlist();
+            var result = await _controller.ViewWishlist(CancellationToken.None);
 
             Assert.Same(items, Assert.IsType<ViewResult>(result).Model);
         }

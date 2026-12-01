@@ -1,18 +1,23 @@
 using IndieVault.Models;
-using IndieVault.Repositories.Implementations;
+using IndieVault.Repositories.Write.Implementations;
 using IndieVault.Tests.TestHelpers;
+using Microsoft.EntityFrameworkCore;
 
 namespace IndieVault.Tests.Repositories
 {
+    // AddScreenshotsAsync and DeleteScreenshotsByGameIdAsync are unchanged EF Core logic, just
+    // relocated to ScreenshotWriteRepository, so they are still tested against EF Core InMemory.
+    // Reading screenshots back is now Dapper + a stored procedure (ScreenshotReadRepository) and
+    // is not covered by an InMemory-provider unit test.
     public class ScreenshotRepositoryTests
     {
         [Fact]
-        public async Task AddScreenshotsAsync_SavesAll_AndGetByGameIdReturnsThem()
+        public async Task AddScreenshotsAsync_SavesAll()
         {
             using var context = InMemoryContext.Create();
             var data = new TestData(context);
             var game = data.AddGame();
-            var repository = new ScreenshotRepository(context);
+            var repository = new ScreenshotWriteRepository(context);
 
             await repository.AddScreenshotsAsync(new List<Screenshot>
             {
@@ -20,8 +25,7 @@ namespace IndieVault.Tests.Repositories
                 new() { GameId = game.Id, ImagePath = "/images/games/1/screen_2.png" }
             });
 
-            var screenshots = await repository.GetScreenshotsByGameIdAsync(game.Id);
-            Assert.Equal(2, screenshots.Count);
+            Assert.Equal(2, await context.Screenshots.CountAsync(s => s.GameId == game.Id));
         }
 
         [Fact]
@@ -36,12 +40,12 @@ namespace IndieVault.Tests.Repositories
                 new Screenshot { GameId = first.Id, ImagePath = "b.png" },
                 new Screenshot { GameId = second.Id, ImagePath = "c.png" });
             context.SaveChanges();
-            var repository = new ScreenshotRepository(context);
+            var repository = new ScreenshotWriteRepository(context);
 
             await repository.DeleteScreenshotsByGameIdAsync(first.Id);
 
-            Assert.Empty(await repository.GetScreenshotsByGameIdAsync(first.Id));
-            Assert.Single(await repository.GetScreenshotsByGameIdAsync(second.Id));
+            Assert.Empty(await context.Screenshots.Where(s => s.GameId == first.Id).ToListAsync());
+            Assert.Single(await context.Screenshots.Where(s => s.GameId == second.Id).ToListAsync());
         }
     }
 }
