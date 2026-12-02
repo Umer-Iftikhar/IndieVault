@@ -154,5 +154,36 @@ namespace IndieVault.Tests.Data
                 Assert.InRange(await context.Screenshots.CountAsync(s => s.GameId == game.Id), 1, 5);
             }
         }
+
+        [Fact]
+        public async Task SeedGamesAndScreenshots_UseArtFromTheGamesOwnGenre()
+        {
+            using var context = InMemoryContext.Create();
+            var genres = await DatabaseSeeder.SeedGenres(context);
+            var engines = await DatabaseSeeder.SeedEngines(context);
+            var games = await DatabaseSeeder.SeedGamesAsync(context, new List<string> { "dev-1" }, genres, engines);
+
+            await DatabaseSeeder.SeedScreenshotsAsync(context, games);
+
+            foreach (var game in games)
+            {
+                var genreName = genres.Single(g => g.Id == game.GenreId).Name;
+                var art = Assert.Single(SeedImages.ByGenre[genreName], a => a.Cover == game.CoverImagePath);
+
+                var screenshots = await context.Screenshots.Where(s => s.GameId == game.Id).Select(s => s.ImagePath).ToListAsync();
+                Assert.Equal(art.Screenshots.OrderBy(s => s), screenshots.OrderBy(s => s));
+            }
+        }
+
+        [Fact]
+        public void SeedImages_EverySeededGenreHasArt_AndUnknownGenresFallBack()
+        {
+            foreach (var genre in new[] { "Action", "Adventure", "RPG", "Strategy", "Simulation", "Puzzle", "Horror", "Sports", "Racing", "Uncategorized" })
+            {
+                Assert.NotEmpty(SeedImages.ByGenre[genre]);
+            }
+            Assert.Contains(SeedImages.For("Not a genre", 0), SeedImages.ByGenre[SeedImages.FallbackGenre]);
+            Assert.Same(SeedImages.For("Action", 0), SeedImages.For("Action", SeedImages.ByGenre["Action"].Length)); // wraps around
+        }
     }
 }

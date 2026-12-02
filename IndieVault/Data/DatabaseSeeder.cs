@@ -197,6 +197,10 @@ namespace IndieVault.Data
             for (int i = 0; i < 10; i++)
             {
                 var devUser = faker.Generate();
+                if (i == 0)
+                {
+                    devUser.Email = "Dev123@gmail.com"; // fixed login for testing as a game developer
+                }
                 var result = await userManager.CreateAsync(devUser, defaultPassword);
                 if (result.Succeeded)
                 {
@@ -208,6 +212,10 @@ namespace IndieVault.Data
             for (int i = 0; i < 20; i++)
             {
                 var playerUser = faker.Generate();
+                if (i == 0)
+                {
+                    playerUser.Email = "Player123@gmail.com"; // fixed login for testing as a player
+                }
                 var result = await userManager.CreateAsync(playerUser, defaultPassword);
                 if (result.Succeeded)
                 {
@@ -230,7 +238,6 @@ namespace IndieVault.Data
                 .RuleFor(g => g.Description, f => f.Lorem.Paragraph())
                 .RuleFor(g => g.Price, f => f.Random.Decimal(5, 60))
                 .RuleFor(g => g.ReleaseDate, f => f.Date.Past(1))
-                .RuleFor(g => g.CoverImagePath, _ => "https://via.placeholder.com/800x600.png?text=Game+Cover")
                 .RuleFor(g => g.DownloadLink, f => "https://example.com/download")
                 .RuleFor(g => g.IsFeatured, f => f.Random.Bool(0.2f))
                 .RuleFor(g => g.CreatedDate, _ => DateTime.UtcNow)
@@ -239,6 +246,17 @@ namespace IndieVault.Data
                 .RuleFor(g => g.DeveloperId, f => f.PickRandom(devIds));
 
             games = faker.Generate(50);
+
+            // Real game art from the same genre, so each game gets a cover that fits it
+            var genreNames = genres.ToDictionary(g => g.Id, g => g.Name);
+            var gamesPerGenre = new Dictionary<int, int>();
+            foreach (var game in games)
+            {
+                var index = gamesPerGenre.GetValueOrDefault(game.GenreId);
+                gamesPerGenre[game.GenreId] = index + 1;
+                game.CoverImagePath = SeedImages.For(genreNames.GetValueOrDefault(game.GenreId), index).Cover;
+            }
+
             await context.Games.AddRangeAsync(games);
             await context.SaveChangesAsync();
             return games;
@@ -383,8 +401,19 @@ namespace IndieVault.Data
             var screenshots = new List<Screenshot>();
             var faker = new Faker();
 
+            // The screenshots that belong to each seeded cover (same real game)
+            var artByCover = SeedImages.ByGenre.Values.SelectMany(list => list)
+                .GroupBy(art => art.Cover).ToDictionary(g => g.Key, g => g.First());
+
             foreach (var game in games)
             {
+                if (artByCover.TryGetValue(game.CoverImagePath, out var art))
+                {
+                    screenshots.AddRange(art.Screenshots.Select(path => new Screenshot { GameId = game.Id, ImagePath = path }));
+                    continue;
+                }
+
+                // Fallback for a game whose cover has no matching art: random placeholder photos
                 // 1. Determine how many screenshots for this specific game
                 int screenshotCount = faker.Random.Int(1, 5);
 
