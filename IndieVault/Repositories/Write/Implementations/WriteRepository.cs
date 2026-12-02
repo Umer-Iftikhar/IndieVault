@@ -22,7 +22,7 @@ namespace IndieVault.Repositories.Write.Implementations
             return entity;
         }
 
-        public async Task DeleteAsync(int id, CancellationToken cancellationToken = default)
+        public virtual async Task DeleteAsync(int id, CancellationToken cancellationToken = default)
         {
             var entity = await _context.Set<T>().FindAsync(new object?[] { id }, cancellationToken);
             if (entity == null)

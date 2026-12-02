@@ -430,7 +430,8 @@ namespace IndieVault.Services.Implementations
                     throw;
                 }
             }
-            await _gameRepository.UpdateAsync(game, cancellationToken);
+            // Not UpdateAsync: the platform and tag links must be replaced, which needs the tracked rows
+            await _gameRepository.UpdateWithPlatformsAndTagsAsync(game, cancellationToken);
             InvalidateGameCaches(game.Id);
             _logger.LogInformation("Game {GameId} updated successfully by user {UserId}", game.Id, userId);
         }

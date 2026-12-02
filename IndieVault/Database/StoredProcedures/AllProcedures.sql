@@ -372,17 +372,26 @@ BEGIN
             GET DIAGNOSTICS CONDITION 1 v_ErrorMessage = MESSAGE_TEXT;
             SELECT 500 AS ResponseCode, v_ErrorMessage AS ResponseMessage;
             SELECT CAST(NULL AS SIGNED) AS Id, CAST(NULL AS DATETIME) AS CreatedDate,
-                CAST(NULL AS SIGNED) AS GameId, CAST(NULL AS CHAR(450)) AS UserId
+                CAST(NULL AS SIGNED) AS GameId, CAST(NULL AS CHAR(450)) AS UserId,
+                CAST(NULL AS CHAR(200)) AS GameTitle, CAST(NULL AS CHAR(500)) AS GameCoverImagePath,
+                CAST(NULL AS DECIMAL(10,2)) AS GamePrice, CAST(NULL AS SIGNED) AS GameGenreId,
+                CAST(NULL AS CHAR(100)) AS GenreName
             WHERE 1 = 0;
         END;
 
         SELECT 200 AS ResponseCode, 'Wishlist entries retrieved successfully.' AS ResponseMessage;
 
-        SELECT Id, CreatedDate, GameId, UserId FROM Wishlists
-        WHERE (p_WishlistId IS NULL OR Id = p_WishlistId)
-            AND (p_UserId IS NULL OR UserId = p_UserId)
-            AND (p_GameId IS NULL OR GameId = p_GameId)
-        ORDER BY CreatedDate DESC;
+        -- The game and genre columns let the repository fill Wishlist.Game (and Game.Genre)
+        SELECT w.Id, w.CreatedDate, w.GameId, w.UserId,
+            g.Title AS GameTitle, g.CoverImagePath AS GameCoverImagePath,
+            g.Price AS GamePrice, g.GenreId AS GameGenreId, gen.Name AS GenreName
+        FROM Wishlists w
+        LEFT JOIN Games g ON w.GameId = g.Id
+        LEFT JOIN Genres gen ON g.GenreId = gen.Id
+        WHERE (p_WishlistId IS NULL OR w.Id = p_WishlistId)
+            AND (p_UserId IS NULL OR w.UserId = p_UserId)
+            AND (p_GameId IS NULL OR w.GameId = p_GameId)
+        ORDER BY w.CreatedDate DESC;
     END BLOCK;
 END;
 
@@ -402,16 +411,20 @@ BEGIN
             GET DIAGNOSTICS CONDITION 1 v_ErrorMessage = MESSAGE_TEXT;
             SELECT 500 AS ResponseCode, v_ErrorMessage AS ResponseMessage;
             SELECT CAST(NULL AS SIGNED) AS Id, CAST(NULL AS DATETIME) AS DownloadDate,
-                CAST(NULL AS SIGNED) AS GameId, CAST(NULL AS CHAR(450)) AS UserId
+                CAST(NULL AS SIGNED) AS GameId, CAST(NULL AS CHAR(450)) AS UserId,
+                CAST(NULL AS CHAR(200)) AS GameTitle
             WHERE 1 = 0;
         END;
 
         SELECT 200 AS ResponseCode, 'Download history retrieved successfully.' AS ResponseMessage;
 
-        SELECT Id, DownloadDate, GameId, UserId FROM DownloadHistories
-        WHERE (p_DownloadHistoryId IS NULL OR Id = p_DownloadHistoryId)
-            AND (p_UserId IS NULL OR UserId = p_UserId)
-        ORDER BY DownloadDate DESC;
+        -- GameTitle lets the repository fill DownloadHistory.Game
+        SELECT d.Id, d.DownloadDate, d.GameId, d.UserId, g.Title AS GameTitle
+        FROM DownloadHistories d
+        LEFT JOIN Games g ON d.GameId = g.Id
+        WHERE (p_DownloadHistoryId IS NULL OR d.Id = p_DownloadHistoryId)
+            AND (p_UserId IS NULL OR d.UserId = p_UserId)
+        ORDER BY d.DownloadDate DESC;
     END BLOCK;
 END;
 

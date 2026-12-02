@@ -21,6 +21,7 @@ namespace IndieVault.Repositories.Implementations
         public Task<List<Game>> GetAllAsync(CancellationToken cancellationToken = default) => _read.GetAllAsync(cancellationToken);
         public Task<Game> CreateAsync(Game entity, CancellationToken cancellationToken = default) => _write.CreateAsync(entity, cancellationToken);
         public Task UpdateAsync(Game entity, CancellationToken cancellationToken = default) => _write.UpdateAsync(entity, cancellationToken);
+        public Task UpdateWithPlatformsAndTagsAsync(Game game, CancellationToken cancellationToken = default) => _write.UpdateWithPlatformsAndTagsAsync(game, cancellationToken);
         public Task DeleteAsync(int id, CancellationToken cancellationToken = default) => _write.DeleteAsync(id, cancellationToken);
 
         public Task<List<Game>> GetGamesByDevIdAsync(string devId, CancellationToken cancellationToken = default) => _read.GetGamesByDevIdAsync(devId, cancellationToken);

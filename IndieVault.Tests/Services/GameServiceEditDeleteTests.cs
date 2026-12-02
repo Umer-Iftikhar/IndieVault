@@ -132,7 +132,7 @@ namespace IndieVault.Tests.Services
 
             await Assert.ThrowsAsync<UnauthorizedAccessException>(() => builder.Build().UpdateGameAsync(Update(), "dev-2"));
 
-            builder.Games.Verify(g => g.UpdateAsync(It.IsAny<Game>()), Times.Never);
+            builder.Games.Verify(g => g.UpdateWithPlatformsAndTagsAsync(It.IsAny<Game>(), It.IsAny<CancellationToken>()), Times.Never);
         }
 
         [Fact]
@@ -152,7 +152,7 @@ namespace IndieVault.Tests.Services
             Assert.Equal(new[] { 3 }, game.GamePlatforms.Select(p => p.PlatformId));
             Assert.Equal(new[] { 6, 7 }, game.GameTags.Select(t => t.TagId));
             Assert.Equal("/images/games/5/cover.png", game.CoverImagePath); // no new cover -> unchanged
-            builder.Games.Verify(g => g.UpdateAsync(game), Times.Once);
+            builder.Games.Verify(g => g.UpdateWithPlatformsAndTagsAsync(game, It.IsAny<CancellationToken>()), Times.Once);
             builder.Screenshots.Verify(s => s.DeleteScreenshotsByGameIdAsync(It.IsAny<int>()), Times.Never);
         }
 

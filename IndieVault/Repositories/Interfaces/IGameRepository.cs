@@ -7,6 +7,8 @@ namespace IndieVault.Repositories.Interfaces
         Task<List<Game>> GetGamesByDevIdAsync(string devId, CancellationToken cancellationToken = default);
         Task<Game?> GetGameIfOwnerAsync(int gameId, string userId, CancellationToken cancellationToken = default);
         Task<Game?> GetGameWithPlatformsAndTagsAsync(int gameId, CancellationToken cancellationToken = default);
+        // Saves an edited game and replaces its platform and tag links with the ones on the given game
+        Task UpdateWithPlatformsAndTagsAsync(Game game, CancellationToken cancellationToken = default);
         Task<Game?> GetGameWithDetailsAsync(int gameId, CancellationToken cancellationToken = default);
         Task<int> GetGameCountByDevIdAsync(string devId, CancellationToken cancellationToken = default);
         Task<bool> GameExistsByGenreIdAsync(int genreId, CancellationToken cancellationToken = default);
