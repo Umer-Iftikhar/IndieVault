@@ -135,12 +135,12 @@
                         <tbody>
                             @foreach (var game in Model.Games)
                             {
-                                <tr>
+                                <tr data-game-row="@game.Id">
                                     <td>
                                         <div class="fw-bold text-white">@game.Title</div>
                                         <small class="text-muted">#@game.Id</small>
                                     </td>
-                                    <td>
+                                    <td data-feature-status>
                                         @if (game.IsFeatured)
                                         {
                                             <span class="badge bg-warning text-dark"><i class="bi bi-lightning-fill"></i> Featured</span>
@@ -151,8 +151,9 @@
                                         }
                                     </td>
                                     <td class="text-center">
-                                        @* Standard POST form instead of AJAX to match controller's return RedirectToAction *@
-                                        <form asp-action="ToggleFeature" method="post" style="display:inline;">
+                                        @* Submitted via fetch() below so the row updates in place; falls back to a
+                                           normal POST + page reload if JavaScript is unavailable. *@
+                                        <form asp-action="ToggleFeature" method="post" class="feature-toggle-form" style="display:inline;">
                                             <input type="hidden" name="gameId" value="@game.Id" />
                                             <button type="submit" class="feature-toggle-btn @(game.IsFeatured ? "unfeature" : "feature")">
                                                 @(game.IsFeatured ? "Unfeature" : "Feature")
@@ -181,24 +182,7 @@
 
 @section Scripts {
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
-
-            const success = @Html.Raw(Json.Serialize(successMessage));
-            const error = @Html.Raw(Json.Serialize(errorMessage));
-
-            let message = null;
-            let isError = false;
-
-            if (success) {
-                message = success;
-            }
-            else if (error) {
-                message = error;
-                isError = true;
-            }
-
-            if (!message) return;
-
+        function showToast(message, isError) {
             const toastEl = document.getElementById("appToast");
             const toastBody = document.getElementById("toastMessage");
 
@@ -207,11 +191,67 @@
 
             toastBody.textContent = message;
 
-            const toast = new bootstrap.Toast(toastEl, {
-                delay: isError ? 7000 : 4000
-            });
+            new bootstrap.Toast(toastEl, { delay: isError ? 7000 : 4000 }).show();
+        }
 
-            toast.show();
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const success = @Html.Raw(Json.Serialize(successMessage));
+            const error = @Html.Raw(Json.Serialize(errorMessage));
+
+            if (success) {
+                showToast(success, false);
+            }
+            else if (error) {
+                showToast(error, true);
+            }
+
+            // Feature/Unfeature toggle: submitted via fetch so the row updates in place
+            // instead of reloading the whole dashboard. Falls back to the form's normal
+            // POST (full page reload) if fetch isn't available.
+            document.querySelectorAll(".feature-toggle-form").forEach(function (form) {
+                form.addEventListener("submit", async function (event) {
+                    event.preventDefault();
+
+                    const button = form.querySelector(".feature-toggle-btn");
+                    const row = form.closest("tr[data-game-row]");
+                    const statusCell = row ? row.querySelector("[data-feature-status]") : null;
+
+                    button.disabled = true;
+
+                    try {
+                        const response = await fetch(form.action, {
+                            method: "POST",
+                            headers: { "X-Requested-With": "XMLHttpRequest" },
+                            body: new FormData(form)
+                        });
+                        const result = await response.json();
+
+                        if (!result.success) {
+                            showToast(result.message || "Could not update that game.", true);
+                            return;
+                        }
+
+                        if (statusCell) {
+                            statusCell.innerHTML = result.isFeatured
+                                ? '<span class="badge bg-warning text-dark"><i class="bi bi-lightning-fill"></i> Featured</span>'
+                                : '<span class="badge-dark text-muted">Standard</span>';
+                        }
+
+                        button.classList.toggle("feature", !result.isFeatured);
+                        button.classList.toggle("unfeature", result.isFeatured);
+                        button.textContent = result.isFeatured ? "Unfeature" : "Feature";
+
+                        showToast(result.isFeatured ? "Game featured." : "Game unfeatured.", false);
+                    }
+                    catch (err) {
+                        showToast("Could not reach the server. Please try again.", true);
+                    }
+                    finally {
+                        button.disabled = false;
+                    }
+                });
+            });
         });
     </script>
 }
