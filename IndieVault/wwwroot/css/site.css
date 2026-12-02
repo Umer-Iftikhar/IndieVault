@@ -1,3 +1,43 @@
+/* =========================================================
+   IndieVault design tokens
+   One palette + two typefaces, used everywhere below instead
+   of one-off hex codes, so the whole site reads as one product
+   instead of a pile of separately-styled pages.
+   ========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    /* Surfaces: warm near-black instead of a flat navy/slate mix */
+    --iv-bg: #0a0912;
+    --iv-bg-alt: #050410;
+    --iv-surface: #171423;
+    --iv-surface-raised: #1f1b2e;
+    --iv-surface-sunken: #0d0b16;
+    --iv-border: #2e2a40;
+
+    /* Signal coral accent instead of the generic Bootstrap blue/indigo */
+    --iv-accent: #ff4d6d;
+    --iv-accent-hover: #ff6b84;
+    --iv-accent-soft: #ffb0bd;
+    --iv-accent-dim: rgba(255, 77, 109, 0.15);
+
+    /* Arcade gold doubles as the rating star AND the price tag color */
+    --iv-gold: #ffc23c;
+    --iv-success: #2dd4a8;
+    --iv-danger: #ff5c5c;
+
+    --iv-text: #f3f1f8;
+    --iv-text-dim: rgba(243, 241, 248, 0.65);
+    --iv-text-faint: #8d87a0;
+
+    --iv-font-display: 'Space Grotesk', 'Inter', sans-serif;
+    --iv-font-body: 'Inter', sans-serif;
+
+    --iv-radius-sm: 6px;
+    --iv-radius-md: 10px;
+    --iv-radius-lg: 16px;
+}
+
 /* --- Base Typography & Responsiveness --- */
 html {
     font-size: 14px;
@@ -13,19 +53,95 @@ html {
 
 body {
     margin-bottom: 60px;
-    background-color: #080b2e;
-    color: #e0e0e0;
+    background-color: var(--iv-bg);
+    background-image: radial-gradient(circle at 15% 0%, rgba(255, 77, 109, 0.08), transparent 45%),
+                       radial-gradient(circle at 85% 20%, rgba(45, 212, 168, 0.05), transparent 40%);
+    color: var(--iv-text);
+    font-family: var(--iv-font-body);
 }
+
+h1, h2, h3, h4, h5, h6,
+.navbar-brand,
+.dashboard-title, .page-title, .profile-name, .auth-title,
+.stats-value, .stat-value, .error-code, .header-title,
+.iv-price-tag, .price-tag {
+    font-family: var(--iv-font-display);
+    letter-spacing: -0.01em;
+}
+
+/* --- Re-theme the raw Bootstrap utility classes used across the site
+   so btn-primary/text-warning/etc. match the IndieVault palette instead
+   of Bootstrap's default blue/yellow/red. (Loaded after bootstrap.min.css,
+   so same-specificity rules here win without needing !important.) --- */
+.btn-primary {
+    background-color: var(--iv-accent);
+    border-color: var(--iv-accent);
+    color: #fff;
+}
+    .btn-primary:hover, .btn-primary:focus, .btn-primary:active {
+        background-color: var(--iv-accent-hover);
+        border-color: var(--iv-accent-hover);
+        color: #fff;
+    }
+
+.btn-outline-info {
+    color: var(--iv-success);
+    border-color: var(--iv-success);
+}
+    .btn-outline-info:hover {
+        background-color: var(--iv-success);
+        border-color: var(--iv-success);
+        color: var(--iv-bg);
+    }
+
+.text-primary { color: var(--iv-accent) !important; }
+.text-info { color: var(--iv-success) !important; }
+.text-warning { color: var(--iv-gold) !important; }
+.text-secondary { color: var(--iv-text-faint) !important; }
+
+.bg-primary { background-color: var(--iv-accent) !important; }
+.bg-warning { background-color: var(--iv-gold) !important; }
+.bg-info { background-color: var(--iv-success) !important; }
+.bg-secondary { background-color: var(--iv-surface-raised) !important; }
+
+.border-primary { border-color: var(--iv-accent) !important; }
+.border-warning { border-color: var(--iv-gold) !important; }
+.border-info { border-color: var(--iv-success) !important; }
+.border-secondary { border-color: var(--iv-border) !important; }
+
+a { color: var(--iv-accent-soft); }
+    a:hover { color: var(--iv-accent); }
 
 /* --- Navigation & Layout --- */
 .navbar {
-    background-color: #020424 !important;
+    background-color: var(--iv-bg-alt) !important;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
+
+.iv-brand {
+    font-family: var(--iv-font-display);
+    font-weight: 700;
+    font-size: 1.3rem;
+    letter-spacing: -0.02em;
+    color: var(--iv-text) !important;
+}
+
+.iv-brand-accent {
+    color: var(--iv-accent);
+}
+
+.navbar .nav-link {
+    font-weight: 500;
+    font-size: 0.92rem;
+}
+
+    .navbar .nav-link:hover {
+        color: var(--iv-accent-soft) !important;
+    }
 footer {
-    background-color: #020424 !important;
+    background-color: var(--iv-bg-alt) !important;
     border-top: 1px solid rgba(255, 255, 255, 0.1); 
-    color: #9ca3af; 
+    color: var(--iv-text-faint); 
     padding: 20px 0;
     margin-top: auto; /* Keeps footer at the bottom if using flex-column */
 }
@@ -37,21 +153,21 @@ footer {
     }
 
         footer a:hover {
-            color: #3b82f6; 
+            color: var(--iv-accent); 
         }
 
 /* --- Global Form Styling --- */
 .form-control, .form-select {
-    background-color: #0d113d;
-    border: 1px solid #1e255e;
-    color: #e0e0e0;
+    background-color: var(--iv-surface);
+    border: 1px solid var(--iv-border);
+    color: var(--iv-text);
 }
 
     .form-control:focus, .form-select:focus {
-        background-color: #12184d;
+        background-color: var(--iv-surface-raised);
         color: #fff;
-        border-color: #3b4cff;
-        box-shadow: 0 0 0 0.25rem rgba(59, 76, 255, 0.25);
+        border-color: var(--iv-accent);
+        box-shadow: 0 0 0 0.25rem rgba(255, 77, 109, 0.25);
         outline: none;
     }
 
@@ -67,7 +183,7 @@ footer {
 
 /* --- Tables & Lists --- */
 .table {
-    color: #e0e0e0;
+    color: var(--iv-text);
 }
 
     .table tbody tr {
@@ -80,14 +196,14 @@ footer {
 
 /* --- Pagination --- */
 .page-item.active .page-link {
-    background-color: #3b4cff;
-    border-color: #3b4cff;
+    background-color: var(--iv-accent);
+    border-color: var(--iv-accent);
 }
 
 .page-link {
-    background-color: #0d113d;
-    border-color: #1e255e;
-    color: #b0b8ff;
+    background-color: var(--iv-surface);
+    border-color: var(--iv-border);
+    color: var(--iv-accent-soft);
 }
 
 /* ----------- Home Page ----------- */
@@ -181,6 +297,30 @@ footer {
     color: #ffffff !important;
     transition: all 0.3s ease;
 }
+
+/* Signature IndieVault touch: a coral-to-gold accent bar that slides in on
+   hover, instead of just another glowing-border glass card. */
+.iv-card {
+    position: relative;
+}
+
+    .iv-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, var(--iv-accent), var(--iv-gold));
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 3;
+    }
+
+    .iv-card:hover::before {
+        transform: scaleX(1);
+    }
     .iv-card .card-title,
     .empty-state-container h3 {
         color: #ffffff !important;
@@ -192,13 +332,13 @@ footer {
     }
 
     .iv-card .text-secondary {
-        color: #b0b8ff !important;
+        color: var(--iv-accent-soft) !important;
     }
 
     .iv-card:hover {
         transform: translateY(-8px);
         background: rgba(20, 23, 36, 0.9) !important;
-        border-color: rgba(59, 76, 255, 0.4) !important; 
+        border-color: rgba(255, 77, 109, 0.4) !important; 
         box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5) !important;
     }
 
@@ -220,7 +360,7 @@ footer {
 /* Rating Box */
 .iv-card-rating {
     background: rgba(255, 193, 7, 0.15);
-    color: #ffc107;
+    color: var(--iv-gold);
 }
 
 /* Custom Button Hover */
@@ -229,8 +369,8 @@ footer {
 }
 
     .iv-btn-details:hover {
-        background-color: #3b4cff !important; /* Branded blue */
-        border-color: #3b4cff !important;
+        background-color: var(--iv-accent) !important; /* Branded blue */
+        border-color: var(--iv-accent) !important;
         transform: scale(1.05);
     }
 
@@ -246,7 +386,7 @@ footer {
 }
 
 .iv-card-price {
-    color: #0dcaf0 !important; /* Cyan for visibility */
+    color: var(--iv-gold) !important; /* Cyan for visibility */
 }
 
 /* --- Filter Section Overrides --- */
@@ -262,7 +402,7 @@ footer {
 
 /* Custom labels for the filters */
 .filter-label {
-    color: #8fa1ff !important; /* Soft blue highlight for headers */
+    color: var(--iv-accent-soft) !important; /* Soft blue highlight for headers */
     font-weight: 700;
     font-size: 0.75rem;
     text-transform: uppercase;
@@ -288,8 +428,8 @@ filters-container .form-control::placeholder {
 .filters-container .form-control:focus,
 .filters-container .form-select:focus {
     background-color: rgba(255, 255, 255, 0.1) !important;
-    border-color: #3b4cff !important;
-    box-shadow: 0 0 0 0.25rem rgba(59, 76, 255, 0.25);
+    border-color: var(--iv-accent) !important;
+    box-shadow: 0 0 0 0.25rem rgba(255, 77, 109, 0.25);
 }
 
 .filters-container .btn-link {
@@ -302,13 +442,13 @@ filters-container .form-control::placeholder {
 
 /* Fix for the white-on-white dropdown options */
 .filters-container .form-select option {
-    background-color: #0d0f17 !important; /* Matches your Midnight background */
+    background-color: var(--iv-surface-raised) !important; /* Matches your Midnight background */
     color: #ffffff !important;
     padding: 10px;
 }
 
 .filters-container .form-select option {
-    background-color: #1a1d29 !important; /* A solid dark color for the menu */
+    background-color: var(--iv-surface-raised) !important; /* A solid dark color for the menu */
     color: #ffffff !important;
 }
 
@@ -338,7 +478,7 @@ filters-container .form-control::placeholder {
 }
 
 .iv-link-highlight {
-    color: #8fa1ff;
+    color: var(--iv-accent-soft);
     text-decoration: none;
     transition: color 0.2s ease;
 }
@@ -349,7 +489,7 @@ filters-container .form-control::placeholder {
 
 .iv-text-description {
     line-height: 1.8;
-    color: #d1d5db;
+    color: var(--iv-text);
     white-space: pre-wrap; /* Maintains database line breaks */
 }
 
@@ -357,13 +497,13 @@ filters-container .form-control::placeholder {
 .iv-price-tag {
     font-size: 2rem;
     font-weight: 800;
-    color: #0dcaf0; /* Cyan matching your Home Page price */
+    color: var(--iv-gold); /* Cyan matching your Home Page price */
 }
 
 .iv-badge-glass {
-    background: rgba(59, 76, 255, 0.15);
-    border: 1px solid rgba(59, 76, 255, 0.3);
-    color: #b0b8ff;
+    background: rgba(255, 77, 109, 0.15);
+    border: 1px solid rgba(255, 77, 109, 0.3);
+    color: var(--iv-accent-soft);
     padding: 0.5rem 1rem;
     border-radius: 50px;
     font-size: 0.85rem;
@@ -372,7 +512,7 @@ filters-container .form-control::placeholder {
 .iv-tag-pill {
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #8fa1ff;
+    color: var(--iv-accent-soft);
     padding: 0.3rem 0.8rem;
     border-radius: 6px;
     font-size: 0.8rem;
@@ -382,7 +522,7 @@ filters-container .form-control::placeholder {
 
 /* --- Interactive Buttons --- */
 .iv-btn-primary {
-    background-color: #3b4cff !important;
+    background-color: var(--iv-accent) !important;
     border: none;
     color: white;
     padding: 0.75rem;
@@ -393,7 +533,7 @@ filters-container .form-control::placeholder {
 
     .iv-btn-primary:hover {
         transform: translateY(-2px);
-        box-shadow: 0 8px 20px rgba(59, 76, 255, 0.4);
+        box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4);
     }
 
 .iv-btn-wishlist {
@@ -431,7 +571,7 @@ filters-container .form-control::placeholder {
 }
 
 .spec-header {
-    color: #8fa1ff;
+    color: var(--iv-accent-soft);
     font-size: 0.8rem;
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -450,8 +590,8 @@ filters-container .form-control::placeholder {
 }
 
 .iv-badge-dark {
-    background: #1e255e;
-    color: #b0b8ff;
+    background: var(--iv-border);
+    color: var(--iv-accent-soft);
     padding: 0.25rem 0.6rem;
     border-radius: 4px;
     font-size: 0.75rem;
@@ -464,7 +604,7 @@ filters-container .form-control::placeholder {
     gap: 1.5rem;
     padding: 1rem 0;
     scrollbar-width: thin;
-    scrollbar-color: #3b4cff transparent;
+    scrollbar-color: var(--iv-accent) transparent;
 }
 
 .screenshot-item img {
@@ -479,7 +619,7 @@ filters-container .form-control::placeholder {
 
     .screenshot-item img:hover {
         transform: scale(1.03);
-        border-color: #3b4cff;
+        border-color: var(--iv-accent);
     }
 
 /* --- Review Items --- */
@@ -492,7 +632,7 @@ filters-container .form-control::placeholder {
 }
 
     .iv-review-item:hover {
-        border-color: rgba(59, 76, 255, 0.3);
+        border-color: rgba(255, 77, 109, 0.3);
     }
 
 .iv-border-bottom {
@@ -521,66 +661,6 @@ filters-container .form-control::placeholder {
     }
 }
 
-/* ----- Login -----*/
-/* Container for the whole form */
-.login-container {
-    max-width: 400px;
-    margin: 2rem auto;
-    font-family: Arial, sans-serif;
-}
-
-/* Spacing for each input section */
-.field-group {
-    margin-bottom: 1rem;
-}
-
-.field-label {
-    display: block;
-    margin-bottom: 0.5rem;
-    font-weight: bold;
-}
-
-/* The actual text inputs */
-.input-field {
-    width: 100%;
-    padding: 8px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    box-sizing: border-box; /* Ensures padding doesn't affect width */
-}
-
-/* Error messages */
-.error-text {
-    color: #d9534f;
-    font-size: 0.875rem;
-    display: block;
-    margin-top: 0.25rem;
-}
-
-/* Checkbox alignment */
-.checkbox-group {
-    margin-bottom: 1.5rem;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-/* The Button */
-.primary-button {
-    background-color: #007bff;
-    color: white;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    width: 100%;
-    font-size: 1rem;
-}
-
-    .primary-button:hover {
-        background-color: #0056b3;
-    }
-
 /* ----- Dev Profile -----*/
 
 
@@ -600,8 +680,8 @@ filters-container .form-control::placeholder {
 
 /* Card Styling - Dark Mode Theme */
 .profile-card, .github-card {
-    background: #1a1d27; /* Slightly lighter than the background */
-    border: 1px solid #2d323e;
+    background: var(--iv-surface); /* Slightly lighter than the background */
+    border: 1px solid var(--iv-border);
     border-radius: 12px;
     color: #ffffff;
     overflow: hidden;
@@ -622,7 +702,7 @@ filters-container .form-control::placeholder {
 }
 
 .profile-email {
-    color: #9ca3af;
+    color: var(--iv-text-faint);
     font-size: 0.95rem;
     margin-bottom: 1.5rem;
 }
@@ -634,7 +714,7 @@ filters-container .form-control::placeholder {
 }
 
 .stat-item h6 {
-    color: #6b7280;
+    color: var(--iv-text-faint);
     text-transform: uppercase;
     font-size: 0.75rem;
     letter-spacing: 0.05em;
@@ -643,12 +723,12 @@ filters-container .form-control::placeholder {
 
 /* GitHub Card */
 .github-header {
-    background: #242933;
+    background: var(--iv-surface-raised);
     padding: 1.25rem 1.5rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid #2d323e;
+    border-bottom: 1px solid var(--iv-border);
 }
 
 .header-title {
@@ -667,7 +747,7 @@ filters-container .form-control::placeholder {
 }
 
 .stat-label {
-    color: #9ca3af;
+    color: var(--iv-text-faint);
     font-size: 0.9rem;
     display: block;
 }
@@ -680,7 +760,7 @@ filters-container .form-control::placeholder {
 
 /* Custom Badge - Games Count */
 .custom-badge-primary {
-    background: #3b82f6;
+    background: var(--iv-accent);
     color: white;
     padding: 4px 12px;
     border-radius: 999px;
@@ -696,9 +776,9 @@ filters-container .form-control::placeholder {
 }
 
 .custom-badge-info {
-    background: #1e293b;
-    color: #38bdf8;
-    border: 1px solid #38bdf844;
+    background: var(--iv-surface-raised);
+    color: var(--iv-accent-soft);
+    border: 1px solid var(--iv-accent-soft)44;
     padding: 4px 12px;
     border-radius: 6px;
     font-size: 0.85rem;
@@ -706,8 +786,8 @@ filters-container .form-control::placeholder {
 
 /* Button Styling */
 .outline-button {
-    border: 1px solid #4b5563;
-    color: #e5e7eb;
+    border: 1px solid var(--iv-text-faint);
+    color: var(--iv-text);
     text-decoration: none;
     padding: 6px 14px;
     border-radius: 6px;
@@ -716,18 +796,18 @@ filters-container .form-control::placeholder {
 }
 
     .outline-button:hover {
-        background: #4b5563;
+        background: var(--iv-text-faint);
         color: #fff;
     }
 
 /* Helpers */
 .text-warning {
-    color: #fbbf24;
+    color: var(--iv-gold);
 }
 /* Star Gold */
 .divider {
     border: 0;
-    border-top: 1px solid #2d323e;
+    border-top: 1px solid var(--iv-border);
     margin: 2rem 0;
 }
 
@@ -735,7 +815,7 @@ filters-container .form-control::placeholder {
 .edit-button-wrapper {
     margin-top: 2rem;
     padding-top: 1.5rem;
-    border-top: 1px solid #2d323e; /* Secondary divider for the action area */
+    border-top: 1px solid var(--iv-border); /* Secondary divider for the action area */
     display: flex;
     justify-content: center;
 }
@@ -744,14 +824,14 @@ filters-container .form-control::placeholder {
         width: 100%;
         display: inline-block;
         padding: 10px 20px;
-        background: #242933; /* Match the GitHub header color for consistency */
-        border-color: #3b82f6; /* Give it a primary border color */
+        background: var(--iv-surface-raised); /* Match the GitHub header color for consistency */
+        border-color: var(--iv-accent); /* Give it a primary border color */
         color: #fff;
     }
 
         .edit-button-wrapper .outline-button:hover {
-            background: #3b82f6;
-            border-color: #3b82f6;
+            background: var(--iv-accent);
+            border-color: var(--iv-accent);
         }
 
 /* Ensure the profile card is flexible but stays in its column */
@@ -786,8 +866,8 @@ filters-container .form-control::placeholder {
 
 /* The Auth Card: Matches the UI in image_64fd63.png */
 .auth-card {
-    background: #1a1d27; /* Deep navy card background */
-    border: 1px solid #2d323e; /* Subtle border for definition */
+    background: var(--iv-surface); /* Deep navy card background */
+    border: 1px solid var(--iv-border); /* Subtle border for definition */
     border-radius: 12px;
     padding: 2.5rem;
     width: 100%;
@@ -810,7 +890,7 @@ filters-container .form-control::placeholder {
 
 .field-label {
     display: block;
-    color: #9ca3af; /* Muted grey for a professional feel */
+    color: var(--iv-text-faint); /* Muted grey for a professional feel */
     font-size: 0.85rem;
     margin-bottom: 0.6rem;
     font-weight: 500;
@@ -819,8 +899,8 @@ filters-container .form-control::placeholder {
 /* Dark Input Styling */
 .input-field {
     width: 100%;
-    background: #0b0e14; /* Darker than the card for depth */
-    border: 1px solid #2d323e;
+    background: var(--iv-surface-sunken); /* Darker than the card for depth */
+    border: 1px solid var(--iv-border);
     border-radius: 8px;
     padding: 12px 16px;
     color: #ffffff;
@@ -831,29 +911,50 @@ filters-container .form-control::placeholder {
 
     .input-field:focus {
         outline: none;
-        border-color: #3b82f6; /* IndieVault blue accent */
-        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        border-color: var(--iv-accent); /* IndieVault blue accent */
+        box-shadow: 0 0 0 3px rgba(255, 77, 109, 0.15);
     }
 
 /* Validation Errors & Help Text */
 .error-text {
-    color: #ef4444; /* Standard alert red */
+    color: var(--iv-danger); /* Standard alert red */
     font-size: 0.8rem;
     margin-top: 0.4rem;
     display: block;
 }
 
 .field-help {
-    color: #6b7280;
+    color: var(--iv-text-faint);
     font-size: 0.75rem;
     margin-top: 0.5rem;
     line-height: 1.4;
 }
 
+/* "Remember me" style checkbox rows on the auth forms */
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--iv-text-dim);
+    font-size: 0.9rem;
+}
+
+    .checkbox-group input[type="checkbox"] {
+        accent-color: var(--iv-accent);
+        width: 16px;
+        height: 16px;
+    }
+
+    .checkbox-group label {
+        margin: 0;
+        cursor: pointer;
+    }
+
 /* The Primary Action Button */
 .primary-button {
     width: 100%;
-    background: #3b82f6; /* Brighter blue to stand out */
+    background: var(--iv-accent); /* Brighter blue to stand out */
     color: #ffffff;
     border: none;
     border-radius: 8px;
@@ -866,7 +967,7 @@ filters-container .form-control::placeholder {
 }
 
     .primary-button:hover {
-        background: #2563eb;
+        background: var(--iv-accent-hover);
     }
 
     .primary-button:active {
@@ -919,8 +1020,8 @@ filters-container .form-control::placeholder {
 .outline-button-danger {
     width: 100%;
     background: transparent;
-    color: #ef4444;
-    border: 1px solid #ef4444;
+    color: var(--iv-danger);
+    border: 1px solid var(--iv-danger);
     border-radius: 8px;
     padding: 12px;
     font-weight: 600;
@@ -929,12 +1030,12 @@ filters-container .form-control::placeholder {
 }
 
     .outline-button-danger:hover {
-        background: rgba(239, 68, 68, 0.1);
+        background: rgba(255, 92, 92, 0.1);
     }
 
 /* Colors */
 .text-danger {
-    color: #ef4444;
+    color: var(--iv-danger);
 }
 
 /* ---- Wishlist Page ---- */
@@ -959,8 +1060,8 @@ filters-container .form-control::placeholder {
 }
 
 .wishlist-item {
-    background: #1a1d27; /* Matches registration cards */
-    border: 1px solid #2d323e;
+    background: var(--iv-surface); /* Matches registration cards */
+    border: 1px solid var(--iv-border);
     border-radius: 10px;
     display: flex;
     align-items: center;
@@ -974,7 +1075,7 @@ filters-container .form-control::placeholder {
     height: 90px;
     object-fit: cover;
     border-radius: 6px;
-    border: 1px solid #2d323e;
+    border: 1px solid var(--iv-border);
 }
 
 /* Text Content */
@@ -990,33 +1091,33 @@ filters-container .form-control::placeholder {
 }
 
     .item-title a:hover {
-        color: #3b82f6; /* IndieVault blue */
+        color: var(--iv-accent); /* IndieVault blue */
     }
 
 .item-genre {
-    color: #9ca3af;
+    color: var(--iv-text-faint);
     font-size: 0.85rem;
     display: block;
     margin-top: 4px;
 }
 
 .item-date {
-    color: #6b7280;
+    color: var(--iv-text-faint);
     font-size: 0.75rem;
     margin-top: 8px;
 }
 
 /* Price and Actions */
 .price-tag {
-    color: #10b981; /* Success Green */
+    color: var(--iv-success); /* Success Green */
     font-size: 1.3rem;
     font-weight: 700;
 }
 
 .remove-btn-icon {
     background: transparent;
-    border: 1px solid #ef444433;
-    color: #ef4444;
+    border: 1px solid var(--iv-danger)33;
+    color: var(--iv-danger);
     padding: 8px 12px;
     border-radius: 6px;
     cursor: pointer;
@@ -1024,18 +1125,18 @@ filters-container .form-control::placeholder {
 }
 
     .remove-btn-icon:hover {
-        background: #ef4444;
+        background: var(--iv-danger);
         color: #fff;
     }
 
 /* Empty State */
 .empty-state-alert {
-    background: #1a1d27;
-    border: 1px dashed #2d323e;
+    background: var(--iv-surface);
+    border: 1px dashed var(--iv-border);
     padding: 3rem;
     text-align: center;
     border-radius: 12px;
-    color: #9ca3af;
+    color: var(--iv-text-faint);
 }
 
     .empty-state-alert i {
@@ -1060,7 +1161,7 @@ filters-container .form-control::placeholder {
 
     .star-rating label {
         font-size: 2.2rem;
-        color: #2d323e; /* Muted dark color for empty stars */
+        color: var(--iv-border); /* Muted dark color for empty stars */
         cursor: pointer;
         transition: color 0.15s ease-in-out;
         padding: 0 0.3rem;
@@ -1070,7 +1171,7 @@ filters-container .form-control::placeholder {
         .star-rating label:hover,
         .star-rating label:hover ~ label,
         .star-rating input:checked ~ label {
-            color: #fbbf24; /* Gold color from your dashboard stars */
+            color: var(--iv-gold); /* Gold color from your dashboard stars */
         }
 
 /* Specific styling for Textareas in dark mode */
@@ -1088,8 +1189,8 @@ textarea.input-field {
 /* Existing outline button styling if not already present */
 .outline-button {
     display: block;
-    border: 1px solid #2d323e;
-    color: #9ca3af;
+    border: 1px solid var(--iv-border);
+    color: var(--iv-text-faint);
     text-decoration: none;
     padding: 10px;
     border-radius: 8px;
@@ -1098,7 +1199,7 @@ textarea.input-field {
 }
 
     .outline-button:hover {
-        background: #2d323e;
+        background: var(--iv-border);
         color: #fff;
     }
 
@@ -1115,11 +1216,11 @@ textarea.input-field {
 .form-section {
     margin-bottom: 2.5rem;
     padding-bottom: 1.5rem;
-    border-bottom: 1px solid #2d323e;
+    border-bottom: 1px solid var(--iv-border);
 }
 
 .section-subtitle {
-    color: #3b82f6; /* IndieVault Blue for section headers */
+    color: var(--iv-accent); /* IndieVault Blue for section headers */
     font-size: 1rem;
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -1140,40 +1241,40 @@ textarea.input-field {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    background: #0b0e14;
+    background: var(--iv-surface-sunken);
     padding: 1.25rem;
     border-radius: 10px;
-    border: 1px solid #2d323e;
+    border: 1px solid var(--iv-border);
 }
 
 .checkbox-item {
     display: flex;
     align-items: center;
     gap: 8px;
-    background: #1a1d27;
-    border: 1px solid #2d323e;
+    background: var(--iv-surface);
+    border: 1px solid var(--iv-border);
     padding: 6px 12px;
     border-radius: 20px;
-    color: #9ca3af;
+    color: var(--iv-text-faint);
     font-size: 0.85rem;
     cursor: pointer;
     transition: all 0.2s ease;
 }
 
     .checkbox-item:hover {
-        border-color: #3b82f6;
+        border-color: var(--iv-accent);
         color: #fff;
     }
 
     .checkbox-item input[type="checkbox"] {
-        accent-color: #3b82f6;
+        accent-color: var(--iv-accent);
         cursor: pointer;
     }
 
 /* Media/File Preview Styling */
 .current-media-preview {
-    background: #0b0e14;
-    border: 1px solid #2d323e;
+    background: var(--iv-surface-sunken);
+    border: 1px solid var(--iv-border);
     border-radius: 10px;
     padding: 1rem;
     margin-bottom: 1rem;
@@ -1194,17 +1295,17 @@ textarea.input-field {
 .file-input {
     width: 100%;
     padding: 10px;
-    background: #1a1d27;
-    border: 1px dashed #2d323e;
+    background: var(--iv-surface);
+    border: 1px dashed var(--iv-border);
     border-radius: 8px;
-    color: #9ca3af;
+    color: var(--iv-text-faint);
     font-size: 0.85rem;
     cursor: pointer;
 }
 
     .file-input:hover {
-        border-color: #3b82f6;
-        background: #1e222d;
+        border-color: var(--iv-accent);
+        background: var(--iv-surface-raised);
     }
 
 /* Layout for bottom buttons (Save/Cancel) */
@@ -1237,7 +1338,7 @@ textarea.input-field {
     align-items: center;
     margin-bottom: 2rem;
     padding-bottom: 1rem;
-    border-bottom: 1px solid #2d323e;
+    border-bottom: 1px solid var(--iv-border);
 }
 
 .dashboard-title {
@@ -1276,8 +1377,8 @@ textarea.input-field {
     width: 36px;
     height: 36px;
     border-radius: 8px;
-    background: #1a1d27;
-    border: 1px solid #2d323e;
+    background: var(--iv-surface);
+    border: 1px solid var(--iv-border);
     font-size: 1.1rem;
     transition: all 0.2s ease;
 }
@@ -1293,15 +1394,15 @@ textarea.input-field {
 
     /* Action Link Hover States */
     .action-link.info {
-        color: #3b82f6;
+        color: var(--iv-accent);
     }
 
     .action-link.warning {
-        color: #fbbf24;
+        color: var(--iv-gold);
     }
 
     .action-link.danger {
-        color: #ef4444;
+        color: var(--iv-danger);
     }
 
     .action-link:hover {
@@ -1313,25 +1414,25 @@ textarea.input-field {
 /* Dashboard Table Polish */
 .dashboard-table {
     width: 100%;
-    background: #11141b;
-    border: 1px solid #2d323e;
+    background: var(--iv-surface-sunken);
+    border: 1px solid var(--iv-border);
     border-radius: 12px;
     border-collapse: collapse;
     overflow: hidden;
 }
 
     .dashboard-table th {
-        background: #1a1d27;
+        background: var(--iv-surface);
         padding: 15px 20px;
         text-align: left;
-        color: #9ca3af;
+        color: var(--iv-text-faint);
         font-size: 0.85rem;
         text-transform: uppercase;
     }
 
     .dashboard-table td {
         padding: 15px 20px;
-        border-bottom: 1px solid #2d323e;
+        border-bottom: 1px solid var(--iv-border);
     }
 
 .table-game-cover {
@@ -1345,14 +1446,14 @@ textarea.input-field {
 
 /* Additional styling for the Downloads View */
 .hover-blue:hover {
-    color: #3b82f6 !!important;
+    color: var(--iv-accent) !!important;
     transition: color 0.2s ease;
 }
 
 /* Empty State Card - consistent with My Games */
 .empty-state-card {
-    background: #11141b;
-    border: 1px dashed #2d323e;
+    background: var(--iv-surface-sunken);
+    border: 1px dashed var(--iv-border);
     border-radius: 12px;
     padding: 60px 20px;
     text-align: center;
@@ -1361,7 +1462,7 @@ textarea.input-field {
 
     .empty-state-card i {
         font-size: 3rem;
-        color: #2d323e;
+        color: var(--iv-border);
         margin-bottom: 15px;
     }
 
@@ -1375,25 +1476,41 @@ textarea.input-field {
 
 /* Admin Specific Styles */
 .stats-card {
-    background: #1a1d27;
-    border: 1px solid #2d323e;
+    background: var(--iv-surface);
+    border: 1px solid var(--iv-border);
     border-radius: 12px;
     padding: 20px;
     position: relative;
     overflow: hidden;
 }
 
-    .stats-card.highlight {
-        background: #11141b;
-        border-color: #3b82f6;
+    .stats-card::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 3px;
+        height: 100%;
+        background: var(--iv-accent);
+        opacity: 0.6;
     }
+
+    .stats-card.highlight {
+        background: var(--iv-surface-sunken);
+        border-color: var(--iv-accent);
+    }
+
+        .stats-card.highlight::after {
+            background: var(--iv-gold);
+            opacity: 1;
+        }
 
 .stats-label {
     font-size: 0.75rem;
     text-transform: uppercase;
     letter-spacing: 1px;
     font-weight: 700;
-    color: #9ca3af;
+    color: var(--iv-text-faint);
 }
 
 .stats-value {
@@ -1403,21 +1520,21 @@ textarea.input-field {
 
 .stats-icon {
     font-size: 2rem;
-    color: #2d323e;
+    color: var(--iv-border);
 }
 
 /* Admin Panels (replacing generic cards) */
 .admin-panel {
-    background: #11141b;
-    border: 1px solid #2d323e;
+    background: var(--iv-surface-sunken);
+    border: 1px solid var(--iv-border);
     border-radius: 12px;
     height: 100%;
 }
 
 .admin-panel-header {
     padding: 15px 20px;
-    border-bottom: 1px solid #2d323e;
-    background: #1a1d27;
+    border-bottom: 1px solid var(--iv-border);
+    background: var(--iv-surface);
     border-top-left-radius: 12px;
     border-top-right-radius: 12px;
 }
@@ -1441,15 +1558,15 @@ textarea.input-field {
 }
 
     .feature-toggle-btn.feature {
-        background: rgba(59, 130, 246, 0.1);
-        color: #3b82f6;
-        border-color: #3b82f6;
+        background: rgba(255, 77, 109, 0.1);
+        color: var(--iv-accent);
+        border-color: var(--iv-accent);
     }
 
     .feature-toggle-btn.unfeature {
-        background: rgba(239, 68, 68, 0.1);
-        color: #ef4444;
-        border-color: #ef4444;
+        background: rgba(255, 92, 92, 0.1);
+        color: var(--iv-danger);
+        border-color: var(--iv-danger);
     }
 
     .feature-toggle-btn:hover {
@@ -1461,9 +1578,9 @@ textarea.input-field {
 
 /* Specialized Alert for Dark Theme */
 .alert-dark-danger {
-    background: rgba(239, 68, 68, 0.1);
-    border: 1px solid rgba(239, 68, 68, 0.3);
-    color: #ef4444;
+    background: rgba(255, 92, 92, 0.1);
+    border: 1px solid rgba(255, 92, 92, 0.3);
+    color: var(--iv-danger);
     padding: 12px 16px;
     border-radius: 8px;
     font-size: 0.9rem;
@@ -1473,9 +1590,9 @@ textarea.input-field {
 
 /* Info Note - Subtle and professional */
 .info-note {
-    background: #1a1d27;
-    border-left: 3px solid #fbbf24; /* Warning yellow accent */
-    color: #9ca3af;
+    background: var(--iv-surface);
+    border-left: 3px solid var(--iv-gold); /* Warning yellow accent */
+    color: var(--iv-text-faint);
     padding: 10px 15px;
     font-size: 0.85rem;
     border-radius: 0 4px 4px 0;
@@ -1495,7 +1612,7 @@ textarea.input-field {
 
 /* Admin Panel Body adjustment */
 .admin-panel-body {
-    background: #11141b;
+    background: var(--iv-surface-sunken);
     border-bottom-left-radius: 12px;
     border-bottom-right-radius: 12px;
 }
@@ -1506,20 +1623,20 @@ textarea.input-field {
 .custom-input-group {
     display: flex;
     align-items: center;
-    background: #1a1d27;
-    border: 1px solid #2d323e;
+    background: var(--iv-surface);
+    border: 1px solid var(--iv-border);
     border-radius: 8px;
     padding: 2px 10px;
     transition: border-color 0.2s;
 }
 
     .custom-input-group:focus-within {
-        border-color: #3b82f6;
-        box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.2);
+        border-color: var(--iv-accent);
+        box-shadow: 0 0 0 1px rgba(255, 77, 109, 0.2);
     }
 
 .input-icon {
-    color: #9ca3af;
+    color: var(--iv-text-faint);
     padding-right: 10px;
 }
 
@@ -1533,11 +1650,11 @@ textarea.input-field {
 }
 
     .form-control-dark::placeholder {
-        color: #4b5563;
+        color: var(--iv-text-faint);
     }
 
 /* Validation Override */
 .field-validation-error {
     font-size: 0.8rem;
-    color: #ef4444 !important;
+    color: var(--iv-danger) !important;
 }
