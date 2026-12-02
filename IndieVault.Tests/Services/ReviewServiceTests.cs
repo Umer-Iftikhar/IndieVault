@@ -2,6 +2,7 @@ using IndieVault.DTOs;
 using IndieVault.Models;
 using IndieVault.Repositories.Interfaces;
 using IndieVault.Services.Implementations;
+using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 
@@ -15,7 +16,8 @@ namespace IndieVault.Tests.Services
 
         public ReviewServiceTests()
         {
-            _service = new ReviewService(_reviews.Object, _games.Object, NullLogger<ReviewService>.Instance);
+            _service = new ReviewService(_reviews.Object, _games.Object, NullLogger<ReviewService>.Instance,
+                new MemoryCache(new MemoryCacheOptions()));
         }
 
         [Theory]
@@ -48,9 +50,9 @@ namespace IndieVault.Tests.Services
         public async Task CreateReviewAsync_SavesReviewForUser()
         {
             Review? saved = null;
-            _reviews.Setup(r => r.CreateAsync(It.IsAny<Review>()))
-                .Callback<Review>(r => saved = r)
-                .ReturnsAsync((Review r) => r);
+            _reviews.Setup(r => r.CreateAsync(It.IsAny<Review>(), It.IsAny<CancellationToken>()))
+                .Callback<Review, CancellationToken>((r, _) => saved = r)
+                .ReturnsAsync((Review r, CancellationToken _) => r);
 
             await _service.CreateReviewAsync(new CreateReviewDto { GameId = 3, Rating = 4, Comment = "Nice" }, "player-1");
 

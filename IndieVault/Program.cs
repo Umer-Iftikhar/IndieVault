@@ -3,6 +3,8 @@ using IndieVault.Extensions;
 using IndieVault.Models;
 using IndieVault.Repositories.Implementations;
 using IndieVault.Repositories.Interfaces;
+using IndieVault.Repositories.Read.Implementations;
+using IndieVault.Repositories.Read.Interfaces;
 using IndieVault.Services.Implementations;
 using IndieVault.Services.Implementations.ExternalApis;
 using IndieVault.Services.Interfaces;
@@ -30,7 +32,7 @@ try
 
     // Cache for AI recommendations and per-user rate limiting for the AI refresh action
     builder.Services.AddMemoryCache();
-    builder.Services.AddAiRateLimiting();
+    builder.Services.AddAppRateLimiting();
 
     // Register services
     builder.Services.AddScoped<IGameService, GameService>();
@@ -72,7 +74,8 @@ try
     builder.Services.AddScoped<IDownloadRepository, DownloadRepository>();
     builder.Services.AddScoped<IGameBrowseRepository, GameBrowseRepository>();
     builder.Services.AddScoped<IAdminStatisticsRepository, AdminStatisticsRepository>();
-    builder.Services.AddScoped<IRecommendationRepository, RecommendationRepository>();
+    builder.Services.AddScoped<IndieVault.Repositories.Interfaces.IRecommendationRepository,
+        IndieVault.Repositories.Implementations.RecommendationRepository>();
 
     var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
         ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");

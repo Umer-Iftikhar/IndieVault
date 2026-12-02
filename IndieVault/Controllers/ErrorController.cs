@@ -29,10 +29,4 @@ public class ErrorController : Controller
                 return View("Error");
         }
     }
-    public IActionResult StatusCodePage(int statusCode) => statusCode switch
-    {
-        StatusCodes.Status404NotFound => View("Error404"),
-        StatusCodes.Status429TooManyRequests => View("Error429"), // rate limiter rejections
-        _ => View("Error")
-    };
 }

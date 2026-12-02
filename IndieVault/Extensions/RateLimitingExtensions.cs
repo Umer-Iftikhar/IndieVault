@@ -21,7 +21,6 @@ namespace IndieVault.Extensions
         public static readonly TimeSpan RawgSyncWindow = TimeSpan.FromMinutes(10);
 
         public static IServiceCollection AddAppRateLimiting(this IServiceCollection services)
-        public static IServiceCollection AddAiRateLimiting(this IServiceCollection services)
         {
             services.AddRateLimiter(options =>
             {
