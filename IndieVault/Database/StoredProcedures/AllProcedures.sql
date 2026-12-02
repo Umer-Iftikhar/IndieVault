@@ -21,18 +21,17 @@ BEGIN
         BEGIN
             GET DIAGNOSTICS CONDITION 1 v_ErrorMessage = MESSAGE_TEXT;
             SELECT 500 AS ResponseCode, v_ErrorMessage AS ResponseMessage;
-            SELECT CAST(NULL AS INT) AS Id, CAST(NULL AS VARCHAR(200)) AS Title,
-                CAST(NULL AS TEXT) AS Description, CAST(NULL AS DECIMAL(10,2)) AS Price,
-                CAST(NULL AS DATETIME) AS ReleaseDate, CAST(NULL AS INT) AS EngineId,
-                CAST(NULL AS VARCHAR(500)) AS CoverImagePath, CAST(NULL AS VARCHAR(1000)) AS DownloadLink,
+            SELECT CAST(NULL AS SIGNED) AS Id, CAST(NULL AS CHAR(200)) AS Title,
+                CAST(NULL AS CHAR) AS Description, CAST(NULL AS DECIMAL(10,2)) AS Price,
+                CAST(NULL AS DATETIME) AS ReleaseDate, CAST(NULL AS SIGNED) AS EngineId,
+                CAST(NULL AS CHAR(500)) AS CoverImagePath, CAST(NULL AS CHAR(1000)) AS DownloadLink,
                 CAST(NULL AS UNSIGNED) AS IsFeatured, CAST(NULL AS DATETIME) AS CreatedDate,
-                CAST(NULL AS INT) AS GenreId, CAST(NULL AS VARCHAR(450)) AS DeveloperId,
-                CAST(NULL AS INT) AS ExternalApiId, CAST(NULL AS VARCHAR(100)) AS ExternalApiSource,
+                CAST(NULL AS SIGNED) AS GenreId, CAST(NULL AS CHAR(450)) AS DeveloperId,
+                CAST(NULL AS SIGNED) AS ExternalApiId, CAST(NULL AS CHAR(100)) AS ExternalApiSource,
                 CAST(NULL AS UNSIGNED) AS IsFromExternalApi,
-                CAST(NULL AS VARCHAR(100)) AS GenreName, CAST(NULL AS VARCHAR(100)) AS EngineName,
-                CAST(NULL AS VARCHAR(256)) AS DeveloperName
+                CAST(NULL AS CHAR(100)) AS GenreName, CAST(NULL AS CHAR(100)) AS EngineName,
+                CAST(NULL AS CHAR(256)) AS DeveloperName
             WHERE 1 = 0;
-            LEAVE BLOCK;
         END;
 
         SELECT 200 AS ResponseCode, 'Games retrieved successfully.' AS ResponseMessage;
@@ -65,8 +64,7 @@ BEGIN
         BEGIN
             GET DIAGNOSTICS CONDITION 1 v_ErrorMessage = MESSAGE_TEXT;
             SELECT 500 AS ResponseCode, v_ErrorMessage AS ResponseMessage;
-            SELECT CAST(NULL AS INT) AS Total WHERE 1 = 0;
-            LEAVE BLOCK;
+            SELECT CAST(NULL AS SIGNED) AS Total WHERE 1 = 0;
         END;
 
         SELECT 200 AS ResponseCode, 'Game count retrieved successfully.' AS ResponseMessage;
@@ -91,8 +89,7 @@ BEGIN
         BEGIN
             GET DIAGNOSTICS CONDITION 1 v_ErrorMessage = MESSAGE_TEXT;
             SELECT 500 AS ResponseCode, v_ErrorMessage AS ResponseMessage;
-            SELECT CAST(NULL AS INT) AS Total WHERE 1 = 0;
-            LEAVE BLOCK;
+            SELECT CAST(NULL AS SIGNED) AS Total WHERE 1 = 0;
         END;
 
         SELECT 200 AS ResponseCode, 'Lookup completed successfully.' AS ResponseMessage;
@@ -115,18 +112,17 @@ BEGIN
         BEGIN
             GET DIAGNOSTICS CONDITION 1 v_ErrorMessage = MESSAGE_TEXT;
             SELECT 500 AS ResponseCode, v_ErrorMessage AS ResponseMessage;
-            SELECT CAST(NULL AS INT) AS Id, CAST(NULL AS VARCHAR(200)) AS Title,
-                CAST(NULL AS TEXT) AS Description, CAST(NULL AS DECIMAL(10,2)) AS Price,
-                CAST(NULL AS DATETIME) AS ReleaseDate, CAST(NULL AS INT) AS EngineId,
-                CAST(NULL AS VARCHAR(500)) AS CoverImagePath, CAST(NULL AS VARCHAR(1000)) AS DownloadLink,
+            SELECT CAST(NULL AS SIGNED) AS Id, CAST(NULL AS CHAR(200)) AS Title,
+                CAST(NULL AS CHAR) AS Description, CAST(NULL AS DECIMAL(10,2)) AS Price,
+                CAST(NULL AS DATETIME) AS ReleaseDate, CAST(NULL AS SIGNED) AS EngineId,
+                CAST(NULL AS CHAR(500)) AS CoverImagePath, CAST(NULL AS CHAR(1000)) AS DownloadLink,
                 CAST(NULL AS UNSIGNED) AS IsFeatured, CAST(NULL AS DATETIME) AS CreatedDate,
-                CAST(NULL AS INT) AS GenreId, CAST(NULL AS VARCHAR(450)) AS DeveloperId,
-                CAST(NULL AS INT) AS ExternalApiId, CAST(NULL AS VARCHAR(100)) AS ExternalApiSource,
+                CAST(NULL AS SIGNED) AS GenreId, CAST(NULL AS CHAR(450)) AS DeveloperId,
+                CAST(NULL AS SIGNED) AS ExternalApiId, CAST(NULL AS CHAR(100)) AS ExternalApiSource,
                 CAST(NULL AS UNSIGNED) AS IsFromExternalApi
             WHERE 1 = 0;
-            SELECT CAST(NULL AS INT) AS GameId, CAST(NULL AS INT) AS PlatformId WHERE 1 = 0;
-            SELECT CAST(NULL AS INT) AS GameId, CAST(NULL AS INT) AS TagId WHERE 1 = 0;
-            LEAVE BLOCK;
+            SELECT CAST(NULL AS SIGNED) AS GameId, CAST(NULL AS SIGNED) AS PlatformId WHERE 1 = 0;
+            SELECT CAST(NULL AS SIGNED) AS GameId, CAST(NULL AS SIGNED) AS TagId WHERE 1 = 0;
         END;
 
         SELECT 200 AS ResponseCode, 'Game retrieved successfully.' AS ResponseMessage;
@@ -155,21 +151,20 @@ BEGIN
         BEGIN
             GET DIAGNOSTICS CONDITION 1 v_ErrorMessage = MESSAGE_TEXT;
             SELECT 500 AS ResponseCode, v_ErrorMessage AS ResponseMessage;
-            SELECT CAST(NULL AS INT) AS Id, CAST(NULL AS VARCHAR(200)) AS Title,
-                CAST(NULL AS TEXT) AS Description, CAST(NULL AS DECIMAL(10,2)) AS Price,
-                CAST(NULL AS DATETIME) AS ReleaseDate, CAST(NULL AS VARCHAR(500)) AS CoverImagePath,
-                CAST(NULL AS VARCHAR(1000)) AS DownloadLink, CAST(NULL AS VARCHAR(450)) AS DeveloperId,
-                CAST(NULL AS VARCHAR(256)) AS DeveloperName, CAST(NULL AS VARCHAR(100)) AS GenreName,
-                CAST(NULL AS VARCHAR(100)) AS EngineName
+            SELECT CAST(NULL AS SIGNED) AS Id, CAST(NULL AS CHAR(200)) AS Title,
+                CAST(NULL AS CHAR) AS Description, CAST(NULL AS DECIMAL(10,2)) AS Price,
+                CAST(NULL AS DATETIME) AS ReleaseDate, CAST(NULL AS CHAR(500)) AS CoverImagePath,
+                CAST(NULL AS CHAR(1000)) AS DownloadLink, CAST(NULL AS CHAR(450)) AS DeveloperId,
+                CAST(NULL AS CHAR(256)) AS DeveloperName, CAST(NULL AS CHAR(100)) AS GenreName,
+                CAST(NULL AS CHAR(100)) AS EngineName
             WHERE 1 = 0;
-            SELECT CAST(NULL AS VARCHAR(100)) AS PlatformName WHERE 1 = 0;
-            SELECT CAST(NULL AS VARCHAR(100)) AS TagName WHERE 1 = 0;
-            SELECT CAST(NULL AS INT) AS Id, CAST(NULL AS VARCHAR(500)) AS ImagePath WHERE 1 = 0;
-            SELECT CAST(NULL AS INT) AS Id, CAST(NULL AS VARCHAR(450)) AS UserId,
-                CAST(NULL AS VARCHAR(256)) AS ReviewerName, CAST(NULL AS INT) AS Rating,
-                CAST(NULL AS VARCHAR(2000)) AS Comment, CAST(NULL AS DATETIME) AS ReviewDate
+            SELECT CAST(NULL AS CHAR(100)) AS PlatformName WHERE 1 = 0;
+            SELECT CAST(NULL AS CHAR(100)) AS TagName WHERE 1 = 0;
+            SELECT CAST(NULL AS SIGNED) AS Id, CAST(NULL AS CHAR(500)) AS ImagePath WHERE 1 = 0;
+            SELECT CAST(NULL AS SIGNED) AS Id, CAST(NULL AS CHAR(450)) AS UserId,
+                CAST(NULL AS CHAR(256)) AS ReviewerName, CAST(NULL AS SIGNED) AS Rating,
+                CAST(NULL AS CHAR(2000)) AS Comment, CAST(NULL AS DATETIME) AS ReviewDate
             WHERE 1 = 0;
-            LEAVE BLOCK;
         END;
 
         SELECT 200 AS ResponseCode, 'Game details retrieved successfully.' AS ResponseMessage;
@@ -223,8 +218,7 @@ BEGIN
         BEGIN
             GET DIAGNOSTICS CONDITION 1 v_ErrorMessage = MESSAGE_TEXT;
             SELECT 500 AS ResponseCode, v_ErrorMessage AS ResponseMessage;
-            SELECT CAST(NULL AS INT) AS Id, CAST(NULL AS VARCHAR(100)) AS Name WHERE 1 = 0;
-            LEAVE BLOCK;
+            SELECT CAST(NULL AS SIGNED) AS Id, CAST(NULL AS CHAR(100)) AS Name WHERE 1 = 0;
         END;
 
         SELECT 200 AS ResponseCode, 'Genres retrieved successfully.' AS ResponseMessage;
@@ -249,8 +243,7 @@ BEGIN
         BEGIN
             GET DIAGNOSTICS CONDITION 1 v_ErrorMessage = MESSAGE_TEXT;
             SELECT 500 AS ResponseCode, v_ErrorMessage AS ResponseMessage;
-            SELECT CAST(NULL AS INT) AS Id, CAST(NULL AS VARCHAR(100)) AS Name WHERE 1 = 0;
-            LEAVE BLOCK;
+            SELECT CAST(NULL AS SIGNED) AS Id, CAST(NULL AS CHAR(100)) AS Name WHERE 1 = 0;
         END;
 
         SELECT 200 AS ResponseCode, 'Engines retrieved successfully.' AS ResponseMessage;
@@ -274,8 +267,7 @@ BEGIN
         BEGIN
             GET DIAGNOSTICS CONDITION 1 v_ErrorMessage = MESSAGE_TEXT;
             SELECT 500 AS ResponseCode, v_ErrorMessage AS ResponseMessage;
-            SELECT CAST(NULL AS INT) AS Id, CAST(NULL AS VARCHAR(100)) AS Name WHERE 1 = 0;
-            LEAVE BLOCK;
+            SELECT CAST(NULL AS SIGNED) AS Id, CAST(NULL AS CHAR(100)) AS Name WHERE 1 = 0;
         END;
 
         SELECT 200 AS ResponseCode, 'Platforms retrieved successfully.' AS ResponseMessage;
@@ -298,8 +290,7 @@ BEGIN
         BEGIN
             GET DIAGNOSTICS CONDITION 1 v_ErrorMessage = MESSAGE_TEXT;
             SELECT 500 AS ResponseCode, v_ErrorMessage AS ResponseMessage;
-            SELECT CAST(NULL AS INT) AS Id, CAST(NULL AS VARCHAR(100)) AS Name WHERE 1 = 0;
-            LEAVE BLOCK;
+            SELECT CAST(NULL AS SIGNED) AS Id, CAST(NULL AS CHAR(100)) AS Name WHERE 1 = 0;
         END;
 
         SELECT 200 AS ResponseCode, 'Tags retrieved successfully.' AS ResponseMessage;
@@ -326,11 +317,10 @@ BEGIN
         BEGIN
             GET DIAGNOSTICS CONDITION 1 v_ErrorMessage = MESSAGE_TEXT;
             SELECT 500 AS ResponseCode, v_ErrorMessage AS ResponseMessage;
-            SELECT CAST(NULL AS INT) AS Id, CAST(NULL AS INT) AS Rating,
-                CAST(NULL AS VARCHAR(2000)) AS Comment, CAST(NULL AS DATETIME) AS ReviewDate,
-                CAST(NULL AS INT) AS GameId, CAST(NULL AS VARCHAR(450)) AS UserId
+            SELECT CAST(NULL AS SIGNED) AS Id, CAST(NULL AS SIGNED) AS Rating,
+                CAST(NULL AS CHAR(2000)) AS Comment, CAST(NULL AS DATETIME) AS ReviewDate,
+                CAST(NULL AS SIGNED) AS GameId, CAST(NULL AS CHAR(450)) AS UserId
             WHERE 1 = 0;
-            LEAVE BLOCK;
         END;
 
         SELECT 200 AS ResponseCode, 'Reviews retrieved successfully.' AS ResponseMessage;
@@ -355,8 +345,7 @@ BEGIN
         BEGIN
             GET DIAGNOSTICS CONDITION 1 v_ErrorMessage = MESSAGE_TEXT;
             SELECT 500 AS ResponseCode, v_ErrorMessage AS ResponseMessage;
-            SELECT CAST(NULL AS INT) AS Total WHERE 1 = 0;
-            LEAVE BLOCK;
+            SELECT CAST(NULL AS SIGNED) AS Total WHERE 1 = 0;
         END;
 
         SELECT 200 AS ResponseCode, 'Review count retrieved successfully.' AS ResponseMessage;
@@ -382,10 +371,9 @@ BEGIN
         BEGIN
             GET DIAGNOSTICS CONDITION 1 v_ErrorMessage = MESSAGE_TEXT;
             SELECT 500 AS ResponseCode, v_ErrorMessage AS ResponseMessage;
-            SELECT CAST(NULL AS INT) AS Id, CAST(NULL AS DATETIME) AS CreatedDate,
-                CAST(NULL AS INT) AS GameId, CAST(NULL AS VARCHAR(450)) AS UserId
+            SELECT CAST(NULL AS SIGNED) AS Id, CAST(NULL AS DATETIME) AS CreatedDate,
+                CAST(NULL AS SIGNED) AS GameId, CAST(NULL AS CHAR(450)) AS UserId
             WHERE 1 = 0;
-            LEAVE BLOCK;
         END;
 
         SELECT 200 AS ResponseCode, 'Wishlist entries retrieved successfully.' AS ResponseMessage;
@@ -413,10 +401,9 @@ BEGIN
         BEGIN
             GET DIAGNOSTICS CONDITION 1 v_ErrorMessage = MESSAGE_TEXT;
             SELECT 500 AS ResponseCode, v_ErrorMessage AS ResponseMessage;
-            SELECT CAST(NULL AS INT) AS Id, CAST(NULL AS DATETIME) AS DownloadDate,
-                CAST(NULL AS INT) AS GameId, CAST(NULL AS VARCHAR(450)) AS UserId
+            SELECT CAST(NULL AS SIGNED) AS Id, CAST(NULL AS DATETIME) AS DownloadDate,
+                CAST(NULL AS SIGNED) AS GameId, CAST(NULL AS CHAR(450)) AS UserId
             WHERE 1 = 0;
-            LEAVE BLOCK;
         END;
 
         SELECT 200 AS ResponseCode, 'Download history retrieved successfully.' AS ResponseMessage;
@@ -443,10 +430,9 @@ BEGIN
         BEGIN
             GET DIAGNOSTICS CONDITION 1 v_ErrorMessage = MESSAGE_TEXT;
             SELECT 500 AS ResponseCode, v_ErrorMessage AS ResponseMessage;
-            SELECT CAST(NULL AS INT) AS Id, CAST(NULL AS VARCHAR(500)) AS ImagePath,
-                CAST(NULL AS INT) AS GameId
+            SELECT CAST(NULL AS SIGNED) AS Id, CAST(NULL AS CHAR(500)) AS ImagePath,
+                CAST(NULL AS SIGNED) AS GameId
             WHERE 1 = 0;
-            LEAVE BLOCK;
         END;
 
         SELECT 200 AS ResponseCode, 'Screenshots retrieved successfully.' AS ResponseMessage;
@@ -470,8 +456,7 @@ BEGIN
         BEGIN
             GET DIAGNOSTICS CONDITION 1 v_ErrorMessage = MESSAGE_TEXT;
             SELECT 500 AS ResponseCode, v_ErrorMessage AS ResponseMessage;
-            SELECT CAST(NULL AS VARCHAR(200)) AS Title, CAST(NULL AS INT) AS WishlistCount WHERE 1 = 0;
-            LEAVE BLOCK;
+            SELECT CAST(NULL AS CHAR(200)) AS Title, CAST(NULL AS SIGNED) AS WishlistCount WHERE 1 = 0;
         END;
 
         SELECT 200 AS ResponseCode, 'Most wishlisted game retrieved successfully.' AS ResponseMessage;
@@ -495,8 +480,7 @@ BEGIN
         BEGIN
             GET DIAGNOSTICS CONDITION 1 v_ErrorMessage = MESSAGE_TEXT;
             SELECT 500 AS ResponseCode, v_ErrorMessage AS ResponseMessage;
-            SELECT CAST(NULL AS VARCHAR(256)) AS RoleName, CAST(NULL AS INT) AS UserCount WHERE 1 = 0;
-            LEAVE BLOCK;
+            SELECT CAST(NULL AS CHAR(256)) AS RoleName, CAST(NULL AS SIGNED) AS UserCount WHERE 1 = 0;
         END;
 
         SELECT 200 AS ResponseCode, 'User counts by role retrieved successfully.' AS ResponseMessage;
@@ -521,12 +505,11 @@ BEGIN
         BEGIN
             GET DIAGNOSTICS CONDITION 1 v_ErrorMessage = MESSAGE_TEXT;
             SELECT 500 AS ResponseCode, v_ErrorMessage AS ResponseMessage;
-            SELECT CAST(NULL AS VARCHAR(200)) AS Title, CAST(NULL AS VARCHAR(500)) AS CoverImagePath,
-                CAST(NULL AS VARCHAR(100)) AS GenreName, CAST(NULL AS DECIMAL(10,2)) AS Price,
-                CAST(NULL AS DECIMAL(10,2)) AS AverageRating, CAST(NULL AS INT) AS Id,
-                CAST(NULL AS VARCHAR(256)) AS Developer
+            SELECT CAST(NULL AS CHAR(200)) AS Title, CAST(NULL AS CHAR(500)) AS CoverImagePath,
+                CAST(NULL AS CHAR(100)) AS GenreName, CAST(NULL AS DECIMAL(10,2)) AS Price,
+                CAST(NULL AS DECIMAL(10,2)) AS AverageRating, CAST(NULL AS SIGNED) AS Id,
+                CAST(NULL AS CHAR(256)) AS Developer
             WHERE 1 = 0;
-            LEAVE BLOCK;
         END;
 
         SELECT 200 AS ResponseCode, 'Featured games retrieved successfully.' AS ResponseMessage;
@@ -561,13 +544,12 @@ BEGIN
         BEGIN
             GET DIAGNOSTICS CONDITION 1 v_ErrorMessage = MESSAGE_TEXT;
             SELECT 500 AS ResponseCode, v_ErrorMessage AS ResponseMessage;
-            SELECT CAST(NULL AS VARCHAR(200)) AS Title, CAST(NULL AS DECIMAL(10,2)) AS Price,
-                CAST(NULL AS DATETIME) AS ReleaseDate, CAST(NULL AS VARCHAR(100)) AS GenreName,
-                CAST(NULL AS DECIMAL(10,2)) AS AverageRatings, CAST(NULL AS INT) AS Id,
-                CAST(NULL AS VARCHAR(500)) AS CoverImagePath, CAST(NULL AS VARCHAR(256)) AS Developer
+            SELECT CAST(NULL AS CHAR(200)) AS Title, CAST(NULL AS DECIMAL(10,2)) AS Price,
+                CAST(NULL AS DATETIME) AS ReleaseDate, CAST(NULL AS CHAR(100)) AS GenreName,
+                CAST(NULL AS DECIMAL(10,2)) AS AverageRatings, CAST(NULL AS SIGNED) AS Id,
+                CAST(NULL AS CHAR(500)) AS CoverImagePath, CAST(NULL AS CHAR(256)) AS Developer
             WHERE 1 = 0;
-            SELECT CAST(NULL AS INT) AS Total WHERE 1 = 0;
-            LEAVE BLOCK;
+            SELECT CAST(NULL AS SIGNED) AS Total WHERE 1 = 0;
         END;
 
         SELECT 200 AS ResponseCode, 'Games retrieved successfully.' AS ResponseMessage;
@@ -622,8 +604,7 @@ BEGIN
         BEGIN
             GET DIAGNOSTICS CONDITION 1 v_ErrorMessage = MESSAGE_TEXT;
             SELECT 500 AS ResponseCode, v_ErrorMessage AS ResponseMessage;
-            SELECT CAST(NULL AS INT) AS GameId WHERE 1 = 0;
-            LEAVE BLOCK;
+            SELECT CAST(NULL AS SIGNED) AS GameId WHERE 1 = 0;
         END;
 
         SELECT 200 AS ResponseCode, 'Known games retrieved successfully.' AS ResponseMessage;
@@ -650,9 +631,8 @@ BEGIN
         BEGIN
             GET DIAGNOSTICS CONDITION 1 v_ErrorMessage = MESSAGE_TEXT;
             SELECT 500 AS ResponseCode, v_ErrorMessage AS ResponseMessage;
-            SELECT CAST(NULL AS INT) AS Id, CAST(NULL AS VARCHAR(100)) AS GenreName WHERE 1 = 0;
-            SELECT CAST(NULL AS INT) AS GameId, CAST(NULL AS VARCHAR(100)) AS TagName WHERE 1 = 0;
-            LEAVE BLOCK;
+            SELECT CAST(NULL AS SIGNED) AS Id, CAST(NULL AS CHAR(100)) AS GenreName WHERE 1 = 0;
+            SELECT CAST(NULL AS SIGNED) AS GameId, CAST(NULL AS CHAR(100)) AS TagName WHERE 1 = 0;
         END;
 
         SELECT 200 AS ResponseCode, 'Liked games retrieved successfully.' AS ResponseMessage;
@@ -694,14 +674,13 @@ BEGIN
         BEGIN
             GET DIAGNOSTICS CONDITION 1 v_ErrorMessage = MESSAGE_TEXT;
             SELECT 500 AS ResponseCode, v_ErrorMessage AS ResponseMessage;
-            SELECT CAST(NULL AS INT) AS Id, CAST(NULL AS VARCHAR(200)) AS Title,
-                CAST(NULL AS TEXT) AS Description, CAST(NULL AS DECIMAL(10,2)) AS Price,
-                CAST(NULL AS DATETIME) AS ReleaseDate, CAST(NULL AS VARCHAR(500)) AS CoverImagePath,
-                CAST(NULL AS VARCHAR(256)) AS Developer, CAST(NULL AS VARCHAR(100)) AS GenreName,
+            SELECT CAST(NULL AS SIGNED) AS Id, CAST(NULL AS CHAR(200)) AS Title,
+                CAST(NULL AS CHAR) AS Description, CAST(NULL AS DECIMAL(10,2)) AS Price,
+                CAST(NULL AS DATETIME) AS ReleaseDate, CAST(NULL AS CHAR(500)) AS CoverImagePath,
+                CAST(NULL AS CHAR(256)) AS Developer, CAST(NULL AS CHAR(100)) AS GenreName,
                 CAST(NULL AS DECIMAL(10,2)) AS AverageRating
             WHERE 1 = 0;
-            SELECT CAST(NULL AS INT) AS GameId, CAST(NULL AS VARCHAR(100)) AS TagName WHERE 1 = 0;
-            LEAVE BLOCK;
+            SELECT CAST(NULL AS SIGNED) AS GameId, CAST(NULL AS CHAR(100)) AS TagName WHERE 1 = 0;
         END;
 
         SELECT 200 AS ResponseCode, 'Candidate games retrieved successfully.' AS ResponseMessage;
@@ -720,11 +699,14 @@ BEGIN
         SELECT gt.GameId, t.Name AS TagName
         FROM GameTags gt
         INNER JOIN Tags t ON gt.TagId = t.Id
+        -- MySQL does not allow LIMIT directly inside IN (...), so the limited list is wrapped in a derived table
         WHERE gt.GameId IN (
-            SELECT g.Id FROM Games g
-            WHERE p_ExcludedGameIdsCsv IS NULL OR FIND_IN_SET(g.Id, p_ExcludedGameIdsCsv) = 0
-            ORDER BY g.CreatedDate DESC, g.Id DESC
-            LIMIT p_MaxCount
+            SELECT picked.Id FROM (
+                SELECT g.Id FROM Games g
+                WHERE p_ExcludedGameIdsCsv IS NULL OR FIND_IN_SET(g.Id, p_ExcludedGameIdsCsv) = 0
+                ORDER BY g.CreatedDate DESC, g.Id DESC
+                LIMIT p_MaxCount
+            ) AS picked
         );
     END BLOCK;
 END;

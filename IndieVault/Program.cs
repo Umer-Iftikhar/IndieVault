@@ -5,6 +5,8 @@ using IndieVault.Repositories.Implementations;
 using IndieVault.Repositories.Interfaces;
 using IndieVault.Repositories.Read.Implementations;
 using IndieVault.Repositories.Read.Interfaces;
+using IndieVault.Repositories.Write.Implementations;
+using IndieVault.Repositories.Write.Interfaces;
 using IndieVault.Services.Implementations;
 using IndieVault.Services.Implementations.ExternalApis;
 using IndieVault.Services.Interfaces;
@@ -61,6 +63,28 @@ try
         // If Gemini is slow, give up and show rule-based recommendations instead
         httpClient.Timeout = TimeSpan.FromSeconds(20);
     });
+
+    // Read side (Dapper + stored procedures)
+    builder.Services.AddScoped<IGameReadRepository, GameReadRepository>();
+    builder.Services.AddScoped<IGenreReadRepository, GenreReadRepository>();
+    builder.Services.AddScoped<ITagReadRepository, TagReadRepository>();
+    builder.Services.AddScoped<IPlatformReadRepository, PlatformReadRepository>();
+    builder.Services.AddScoped<IEngineReadRepository, EngineReadRepository>();
+    builder.Services.AddScoped<IScreenshotReadRepository, ScreenshotReadRepository>();
+    builder.Services.AddScoped<IReviewReadRepository, ReviewReadRepository>();
+    builder.Services.AddScoped<IWishlistReadRepository, WishlistReadRepository>();
+    builder.Services.AddScoped<IDownloadReadRepository, DownloadReadRepository>();
+
+    // Write side (EF Core)
+    builder.Services.AddScoped<IGameWriteRepository, GameWriteRepository>();
+    builder.Services.AddScoped<IGenreWriteRepository, GenreWriteRepository>();
+    builder.Services.AddScoped<ITagWriteRepository, TagWriteRepository>();
+    builder.Services.AddScoped<IPlatformWriteRepository, PlatformWriteRepository>();
+    builder.Services.AddScoped<IEngineWriteRepository, EngineWriteRepository>();
+    builder.Services.AddScoped<IScreenshotWriteRepository, ScreenshotWriteRepository>();
+    builder.Services.AddScoped<IReviewWriteRepository, ReviewWriteRepository>();
+    builder.Services.AddScoped<IWishlistWriteRepository, WishlistWriteRepository>();
+    builder.Services.AddScoped<IDownloadWriteRepository, DownloadWriteRepository>();
 
     // Register repositories
     builder.Services.AddScoped<IGenreRepository, GenreRepository>();

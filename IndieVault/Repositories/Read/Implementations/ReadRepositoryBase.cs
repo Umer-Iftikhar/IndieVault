@@ -34,8 +34,8 @@ namespace IndieVault.Repositories.Read.Implementations
             CancellationToken cancellationToken, Func<SqlMapper.GridReader, Task> readData)
         {
             using var connection = CreateConnection();
-            var command = new CommandDefinition(procedureName, parameters, commandType: CommandType.StoredProcedure,
-                cancellationToken: cancellationToken);
+            var command = new CommandDefinition(procedureName, ToProcedureParameters(parameters),
+                commandType: CommandType.StoredProcedure, cancellationToken: cancellationToken);
             using var multi = await connection.QueryMultipleAsync(command);
 
             var status = await multi.ReadFirstAsync<StoredProcedureResponseDto>();
@@ -63,6 +63,18 @@ namespace IndieVault.Repositories.Read.Implementations
             });
             ThrowIfFailed(procedureName, status);
             return rows;
+        }
+
+        // The procedures name their parameters p_Xxx, while callers pass new { Xxx = ... }.
+        // MySqlConnector matches stored procedure parameters by name, so add the prefix here.
+        private static DynamicParameters ToProcedureParameters(object parameters)
+        {
+            var result = new DynamicParameters();
+            foreach (var property in parameters.GetType().GetProperties())
+            {
+                result.Add("p_" + property.Name, property.GetValue(parameters));
+            }
+            return result;
         }
 
         protected static void ThrowIfFailed(string procedureName, StoredProcedureResponseDto status)
