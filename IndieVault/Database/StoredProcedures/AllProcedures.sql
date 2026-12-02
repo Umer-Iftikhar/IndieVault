@@ -156,7 +156,7 @@ BEGIN
                 CAST(NULL AS DATETIME) AS ReleaseDate, CAST(NULL AS CHAR(500)) AS CoverImagePath,
                 CAST(NULL AS CHAR(1000)) AS DownloadLink, CAST(NULL AS CHAR(450)) AS DeveloperId,
                 CAST(NULL AS CHAR(256)) AS DeveloperName, CAST(NULL AS CHAR(100)) AS GenreName,
-                CAST(NULL AS CHAR(100)) AS EngineName
+                CAST(NULL AS CHAR(100)) AS EngineName, CAST(NULL AS UNSIGNED) AS IsFromExternalApi
             WHERE 1 = 0;
             SELECT CAST(NULL AS CHAR(100)) AS PlatformName WHERE 1 = 0;
             SELECT CAST(NULL AS CHAR(100)) AS TagName WHERE 1 = 0;
@@ -171,7 +171,7 @@ BEGIN
 
         SELECT g.Id, g.Title, g.Description, g.Price, g.ReleaseDate, g.CoverImagePath,
             g.DownloadLink, g.DeveloperId, u.UserName AS DeveloperName,
-            gen.Name AS GenreName, e.Name AS EngineName
+            gen.Name AS GenreName, e.Name AS EngineName, g.IsFromExternalApi
         FROM Games g
         LEFT JOIN AspNetUsers u ON g.DeveloperId = u.Id
         LEFT JOIN Genres gen ON g.GenreId = gen.Id

@@ -176,6 +176,7 @@ namespace IndieVault.Repositories.Read.Implementations
                         CoverImagePath = row.CoverImagePath,
                         DownloadLink = row.DownloadLink,
                         DeveloperId = row.DeveloperId,
+                        IsFromExternalApi = row.IsFromExternalApi,
                         Developer = new ApplicationUser { Id = row.DeveloperId, UserName = row.DeveloperName ?? string.Empty },
                         Genre = new Genre { Name = row.GenreName ?? string.Empty },
                         Engine = new Engine { Name = row.EngineName ?? string.Empty }
@@ -227,6 +228,7 @@ namespace IndieVault.Repositories.Read.Implementations
             public string? DeveloperName { get; set; }
             public string? GenreName { get; set; }
             public string? EngineName { get; set; }
+            public bool IsFromExternalApi { get; set; }
         }
 
         private class ScreenshotRow

@@ -484,6 +484,7 @@ namespace IndieVault.Services.Implementations
                 PlatformNames = details.PlatformNames,
                 CoverImagePath = details.CoverImagePath,
                 DownloadLink = details.DownloadLink,
+                IsFromExternalApi = details.IsFromExternalApi,
                 Tags = details.Tags,
                 Screenshots = details.Screenshots,
                 Reviews = details.Reviews,
@@ -509,6 +510,7 @@ namespace IndieVault.Services.Implementations
                 CoverImagePath = game.CoverImagePath,
                 // Empty when the stored link cannot be opened, so the page shows "Coming Soon" instead of a dead button
                 DownloadLink = DownloadLinkHelper.Normalize(game.DownloadLink) ?? string.Empty,
+                IsFromExternalApi = game.IsFromExternalApi,
                 Tags = game.GameTags.Select(gt => gt.Tag.Name).ToList(),
                 Screenshots = game.Screenshots.Select(s => new ScreenshotDto
                 {

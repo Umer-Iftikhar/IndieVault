@@ -15,6 +15,8 @@ namespace IndieVault.DTOs
         public List<string> PlatformNames { get; set; } = new List<string>();
         public string CoverImagePath { get; set; } = string.Empty;
         public string DownloadLink { get; set; } = string.Empty;
+        // Imported from RAWG: the link is the game's store page, not a download
+        public bool IsFromExternalApi { get; set; }
         public List<string> Tags { get; set; } = new List<string>();
         public List<ScreenshotDto> Screenshots { get; set; } = new List<ScreenshotDto>();
         public List<ReviewDto> Reviews { get; set; } = new List<ReviewDto>();

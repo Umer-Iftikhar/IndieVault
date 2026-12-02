@@ -64,6 +64,21 @@ namespace IndieVault.Tests.Services
         }
 
         [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public async Task GetGameDetailsAsync_PassesThroughWhetherGameCameFromRawg(bool fromRawg)
+        {
+            var game = FullGame();
+            game.IsFromExternalApi = fromRawg;
+            var builder = new GameServiceBuilder();
+            builder.Games.Setup(g => g.GetGameWithDetailsAsync(3)).ReturnsAsync(game);
+
+            var dto = await builder.Build().GetGameDetailsAsync(3, "player-1");
+
+            Assert.Equal(fromRawg, dto.IsFromExternalApi); // the page shows "Get on Store" for RAWG games
+        }
+
+        [Theory]
         [InlineData(true, false)]
         [InlineData(false, true)]
         public async Task GetGameDetailsAsync_SetsWishlistAndReviewFlagsForCurrentUser(bool wishlisted, bool reviewed)

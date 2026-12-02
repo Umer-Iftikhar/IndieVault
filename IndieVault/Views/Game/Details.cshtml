@@ -37,7 +37,15 @@
                             {
                                 <form asp-controller="Download" asp-action="Download" asp-route-id="@Model.GameId" method="post">
                                     <button type="submit" class="iv-btn-primary w-100">
-                                        <i class="bi bi-download me-2"></i> Get Game
+                                        @if (Model.IsFromExternalApi)
+                                        {
+                                            @* RAWG games link to their official store page, not to a download *@
+                                            <i class="bi bi-shop me-2"></i><text>Get on Store</text>
+                                        }
+                                        else
+                                        {
+                                            <i class="bi bi-download me-2"></i><text>Get Game</text>
+                                        }
                                     </button>
                                 </form>
                             }
