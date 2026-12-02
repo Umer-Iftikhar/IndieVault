@@ -100,7 +100,7 @@ namespace IndieVault.Services.Implementations
             InvalidateGenreCaches();
             _logger.LogInformation("Genre {GenreId} deleted successfully", genreId);
         }
-        public async Task IsGameFeatureAsync(int gameId, CancellationToken cancellationToken = default)
+        public async Task<bool> IsGameFeatureAsync(int gameId, CancellationToken cancellationToken = default)
         {
             _logger.LogInformation("Admin toggling featured status for game {GameId}", gameId);
 
@@ -124,6 +124,7 @@ namespace IndieVault.Services.Implementations
             await _gameRepository.UpdateAsync(game, cancellationToken);
             _memoryCache.Remove(CacheKeys.FeaturedGames); // the home page carousel changed
             _logger.LogInformation("Game {GameId} featured status changed to {IsFeatured}", gameId, game.IsFeatured);
+            return game.IsFeatured;
         }
         public async Task<LookupDto> GetGenreByIdAsync(int genreId, CancellationToken cancellationToken = default)
         {
