@@ -164,6 +164,12 @@ try
 
     app.MapStaticAssets();
 
+    // Area controllers (Admin) need their own route; it must come before the default one
+    app.MapControllerRoute(
+        name: "areas",
+        pattern: "{area:exists}/{controller=Dashboard}/{action=Index}/{id?}")
+        .WithStaticAssets();
+
     app.MapControllerRoute(
         name: "default",
         pattern: "{controller=Home}/{action=Index}/{id?}")
