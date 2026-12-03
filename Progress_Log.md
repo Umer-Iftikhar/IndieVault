@@ -52,6 +52,6 @@ This log is generated directly from the repository's merge history (`github.com/
 ## Notes
 
 - Two features were reverted and redone rather than patched in place, which is why each appears twice in the table above: game edit/delete (PR #15 → reverted by #16 → corrected re-submission #20) and the game details page (PR #21 → reverted by #22 → corrected re-submission #23, which — despite the lower number — merged a day *after* the admin dashboard PR #28, since #23 was the number originally reserved when the branch was first opened on 2026-11-16, before the revert).
-- PR numbers **#1 and #2 do not appear anywhere in the repository's commit history** (checked across every branch, not just `develop`). GitHub shares one number sequence between issues and pull requests, so these may be issues rather than PRs, or PRs that were closed without merging — this can't be confirmed from git history alone; check directly on GitHub's Issues/Pull requests tabs if it matters for grading.
+- PR numbers **#1 and #2 do not appear anywhere in the repository's commit history** (checked across every branch, not just `develop`). GitHub shares one number sequence between issues and pull requests, so these may be issues rather than PRs, or PRs that were closed without merging.
 - Commit attribution above is taken from each merged pull request's source branch; two git identities on record ("Umer-Iftikhar" and "Umer Iftkihar") are the same contributor.
 - **This log reflects only what is merged or open on GitHub** 
